@@ -1,146 +1,271 @@
 <!DOCTYPE html>
-<html lang="es">
+<html lang="en">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Iván | 2º ASIR - Web Personal</title>
-  <meta name="description" content="Web personal de Iván, estudiante de 2º de ASIR en el IES Francisco de Quevedo. Pasión por el hardware, administración de sistemas, redes, ciberseguridad y soberanía tecnológica.">
-  <!-- Enlace a la hoja de estilos externa -->
-  <link rel="stylesheet" href="style.css">
-</head>
-<body>
+  <title>rui.</title>
+  <meta name="description" content="Personal portfolio of Iván (Rui): systems administration, hardware tuning, Linux/Android kernels, and the SOVR project.">
 
-  <!-- ========================================== -->
-  <!-- BARRA DE NAVEGACIÓN Y ACCIONES             -->
-  <!-- ========================================== -->
-  <nav class="barra-nav" id="navegacion">
-    <div class="contenedor nav-contenido">
-      <span class="logo">Iván // 2º ASIR</span>
-      <div class="nav-acciones">
-        <a href="#sobre-mi">Sobre mí</a>
-        <a href="#lo-que-he-hecho">Sistemas</a>
-        <a href="#me-gusta">Intereses</a>
-        <a href="#contacto">Contacto</a>
-        <!-- Botón para alternar modo claro / modo oscuro -->
-        <button id="btn-tema" class="btn-tema" aria-label="Cambiar tema de color" title="Alternar modo oscuro/claro">
-          🌙 Oscuro
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('rui-theme');
+        var theme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+        var lang = navLang.indexOf('es') === 0 ? 'es' : 'en';
+        document.documentElement.setAttribute('lang', lang);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="home">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-mark" data-spa-link>rui.</a>
+
+      <div class="header-actions">
+        <a href="/sovr/" id="header-nav-pill" class="nav-pill" data-spa-link data-i18n="nav.toSovr">SOVR Lab ↗</a>
+
+        <button type="button" id="theme-toggle" class="theme-btn" data-i18n-aria="aria.themeToggle" aria-label="Toggle light or dark theme">
+          <svg class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <mask id="theme-moon-mask">
+                <rect x="0" y="0" width="24" height="24" fill="white" />
+                <circle class="moon-mask-circle" cx="12" cy="12" r="5.5" fill="black" />
+              </mask>
+            </defs>
+            <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)" />
+            <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="2" x2="12" y2="4.2" />
+              <line x1="12" y1="19.8" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.49" y2="6.49" />
+              <line x1="17.51" y1="17.51" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4.2" y2="12" />
+              <line x1="19.8" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.49" y2="17.51" />
+              <line x1="17.51" y1="6.49" x2="19.07" y2="4.93" />
+            </g>
+          </svg>
         </button>
       </div>
     </div>
-  </nav>
-
-  <!-- ========================================== -->
-  <!-- CABECERA PRINCIPAL (HEADER)                -->
-  <!-- Presenta el nombre, centro y visión        -->
-  <!-- ========================================== -->
-  <header class="cabecera" id="inicio">
-    <div class="contenedor">
-      <p class="tagline">2º ASIR · IES Francisco de Quevedo</p>
-      <h1 class="titulo-principal">Hola, soy Iván</h1>
-      <p class="frase-destacada">
-        "Apasionado por el hardware, los sistemas, las redes y la seguridad donde solo la física marque el límite."
-      </p>
-    </div>
   </header>
 
-  <!-- ========================================== -->
-  <!-- CONTENIDO PRINCIPAL (MAIN)                 -->
-  <!-- ========================================== -->
-  <main class="contenedor">
+  <main>
+    <!-- HERO -->
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <span class="eyebrow" data-i18n="hero.eyebrow">Systems · Hardware · Linux Kernels</span>
+          <h1 class="hero-title" data-i18n="hero.title">Hi! My name is Iván, but you can call me Rui.</h1>
+          <p class="hero-lead" data-i18n="hero.lead">
+            Focused on systems administration, networking, hardware tuning, and Linux/Android kernel development. My approach centers on clean, thermally stable, and efficient systems without unnecessary overhead.
+          </p>
+          <div class="hero-actions">
+            <a href="/sovr/" class="btn btn-primary" data-spa-link data-i18n="hero.ctaSovr">Explore SOVR →</a>
+            <a href="#links" class="btn btn-ghost" data-i18n="hero.ctaLinks">GitHub &amp; Profiles</a>
+          </div>
+        </div>
 
-    <!-- SECCIÓN 1: SOBRE MÍ -->
-    <!-- Enfoque en administración de sistemas y hardware -->
-    <section class="seccion" id="sobre-mi">
-      <h2 class="titulo-seccion">Sobre mí</h2>
-      <div class="caja-texto">
-        <p>
-          Soy estudiante de segundo curso de <strong>Administración de Sistemas Informáticos en Red (2º ASIR)</strong> en el <strong>IES Francisco de Quevedo</strong>. Mi mundo no es el desarrollo de software ni pasar horas picando código: lo mío es la <strong>infraestructura real</strong>, las máquinas, las redes y los servidores.
+        <aside class="profile-card">
+          <div class="avatar-frame">
+            <!-- When you have your photo, replace the span below with:
+                 <img src="/assets/avatar.jpg" alt="Rui portrait"> -->
+            <span class="avatar-monogram" aria-hidden="true">R.</span>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ABOUT & FOCUS AREAS -->
+    <section id="about" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="about.title">About</h2>
+          <span class="section-kicker" data-i18n="about.kicker">01 // Technical profile</span>
+        </div>
+
+        <p class="about-intro" data-i18n="about.intro">
+          My primary focus lies in infrastructure and how hardware actually behaves: from firmware, silicon, and the kernel up to network services. I prioritize stability, thermal behavior, and technical precision.
         </p>
-        <p>
-          Me apasiona el <em>hardware</em>, exprimir los componentes al máximo rendimiento, securizar entornos y lograr que las plataformas funcionen de forma impecable y sin fisuras. Mi objetivo es fundar una empresa tecnológica orientada a la soberanía digital y a sistemas de alta fidelidad donde el único límite lo dicten las leyes de la física.
-        </p>
+
+        <div class="focus-grid">
+          <article class="card">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+              </span>
+              <h3 class="card-title" data-i18n="area1.title">Systems &amp; Infrastructure</h3>
+            </div>
+            <p class="card-desc" data-i18n="area1.desc">
+              Linux and Windows Server administration, virtualization, containers, and reliable service deployments.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="16" height="16" x="4" y="4" rx="2"/><rect width="6" height="6" x="9" y="9" rx="1"/><path d="M15 2v2M15 20v2M2 15h2M2 9h2M20 15h2M20 9h2M9 2v2M9 20v2"/></svg>
+              </span>
+              <h3 class="card-title" data-i18n="area2.title">Hardware &amp; Low-Level</h3>
+            </div>
+            <p class="card-desc" data-i18n="area2.desc">
+              PC builds, thermal tuning, building Linux kernels with LLVM/Clang, and memory/I-O optimization.
+            </p>
+          </article>
+
+          <article class="card">
+            <div class="card-head">
+              <span class="card-icon" aria-hidden="true">
+                <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+              </span>
+              <h3 class="card-title" data-i18n="area3.title">Networking &amp; Hardening</h3>
+            </div>
+            <p class="card-desc" data-i18n="area3.desc">
+              Clean network topologies, firewalls, process isolation, and stripping out opaque telemetry.
+            </p>
+          </article>
+        </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 2: LO QUE HE HECHO -->
-    <!-- Proyectos, administración de sistemas y experiencia en hardware -->
-    <section class="seccion" id="lo-que-he-hecho">
-      <h2 class="titulo-seccion">Lo que he hecho</h2>
-      <div class="lista-tarjetas">
-        <article class="tarjeta">
-          <span class="tarjeta-icono">🖥️</span>
-          <h3>Especialización en 2º ASIR</h3>
-          <p>Consolidando formación avanzada en administración de sistemas operativos (Linux y Windows Server), virtualización, servicios de red y alta disponibilidad en el IES Francisco de Quevedo.</p>
-        </article>
+    <!-- SOVR SPOTLIGHT -->
+    <section id="sovr" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="sovr.title">SOVR Project</h2>
+          <span class="section-kicker" data-i18n="sovr.kicker">02 // Flagship project</span>
+        </div>
 
-        <article class="tarjeta">
-          <span class="tarjeta-icono">⚙️</span>
-          <h3>Montaje y optimización de hardware</h3>
-          <p>Montaje minucioso de equipos, configuración de BIOS/UEFI, curvas térmicas y ajustes de hardware para exprimir cada ciclo con total estabilidad.</p>
-        </article>
+        <div class="sovr-spotlight">
+          <div class="sovr-top">
+            <div>
+              <div class="sovr-wordmark">SOVR</div>
+              <p class="sovr-sub" data-i18n="sovr.sub">Mobile silicon sovereignty // Kernels &amp; Clean Systems</p>
+            </div>
+            <span class="status-badge status-stable" data-release-badge="a50">
+              <span class="status-dot" aria-hidden="true"></span>
+              <span data-i18n="sovr.badgeMain">A50 v4.2</span>
+            </span>
+          </div>
 
-        <article class="tarjeta">
-          <span class="tarjeta-icono">🛡️</span>
-          <h3>Securización y redes</h3>
-          <p>Implementación de políticas de seguridad, configuración de cortafuegos y diseño de arquitecturas donde la integridad y la confidencialidad no sean negociables.</p>
-        </article>
+          <p class="sovr-desc" data-i18n="sovr.desc">
+            SOVR is a technical initiative aimed at extending the lifespan of mobile hardware and restoring control through optimized kernels and clean systems. Galaxy A50 currently runs stable v4.2 (Clang 23.1.5), Galaxy S10 is at v3.3 approaching release, and Galaxy Tab A8 is in active development (v1.1).
+          </p>
 
-        <article class="tarjeta">
-          <span class="tarjeta-icono">🚀</span>
-          <h3>Visión de soberanía tecnológica</h3>
-          <p>Diseño y conceptualización de una empresa tecnológica orientada al hardware de rendimiento extremo y a infraestructuras soberanas e independientes.</p>
-        </article>
+          <div class="device-strip">
+            <div class="device-mini">
+              <div class="device-mini-top">
+                <span class="device-mini-name">Galaxy A50</span>
+                <span class="status-badge status-stable" data-release-badge="a50">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="sovr.devA50Status">v4.2 Stable</span>
+                </span>
+              </div>
+              <span class="device-mini-meta" data-i18n="sovr.devA50Meta">Exynos 9610 · Clang 23.1.5 · OpenELA 4.14.357</span>
+            </div>
+
+            <div class="device-mini">
+              <div class="device-mini-top">
+                <span class="device-mini-name">Galaxy S10 Series</span>
+                <span class="status-badge status-wip" data-release-badge="s10">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="sovr.devS10Status">v3.3 · Very soon</span>
+                </span>
+              </div>
+              <span class="device-mini-meta" data-i18n="sovr.devS10Meta">Exynos 9820 · Clang 23.1.5 · Releasing soon</span>
+            </div>
+
+            <div class="device-mini">
+              <div class="device-mini-top">
+                <span class="device-mini-name">Galaxy Tab A8</span>
+                <span class="status-badge status-wip" data-release-badge="tab-a8">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="sovr.devTabA8Status">In Development</span>
+                </span>
+              </div>
+              <span class="device-mini-meta" data-i18n="sovr.devTabA8Meta">Unisoc T618 · v1.1 (Clang 11.0.1)</span>
+            </div>
+          </div>
+
+          <div class="sovr-actions">
+            <a href="/sovr/" class="btn btn-primary" data-spa-link data-i18n="sovr.btnExplore">Learn more →</a>
+            <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-A50" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="sovr.btnRepo">SOVR A50 Repo ↗</a>
+          </div>
+
+          <p class="sovr-tester-hint" data-i18n="sovr.testerHint">
+            Got an A50, S10/S10+, or Tab A8? Looking for beta testers across AOSP and One UI variants.
+          </p>
+        </div>
       </div>
     </section>
 
-    <!-- SECCIÓN 3: ME GUSTA -->
-    <!-- Áreas de interés y aficiones organizadas en cuadrícula de 2 columnas -->
-    <section class="seccion" id="me-gusta">
-      <h2 class="titulo-seccion">Me gusta</h2>
-      <div class="rejilla-gustos">
-        <article class="caja-gusto">
-          <h3>⚡ Hardware & Cacharreo</h3>
-          <p>Arquitectura de microprocesadores, memorias, almacenamiento NVMe y placas. Me apasiona tocar la máquina de verdad y entender cómo fluyen los datos a nivel físico.</p>
-        </article>
+    <!-- DEVLOG -->
+    <section id="devlog" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="devlog.title">Devlog</h2>
+          <span class="section-kicker" data-i18n="devlog.kicker">03 // Field notes</span>
+        </div>
 
-        <article class="caja-gusto">
-          <h3>🌐 Servidores & Redes</h3>
-          <p>Desplegar servicios, configurar switches, VLANs y routers. Disfruto viendo una infraestructura comunicada con baja latencia y disponibilidad continua.</p>
-        </article>
-
-        <article class="caja-gusto">
-          <h3>🔒 Precisión & Sistemas Seguros</h3>
-          <p>Buscar que todo quede pulcro y perfecto. Cero vulnerabilidades conocidas, entornos blindados y configuraciones limpias sin parches improvisados.</p>
-        </article>
-
-        <article class="caja-gusto">
-          <h3>🎵 Música & Concentración</h3>
-          <p>Descubrir nueva música y disfrutar de diferentes géneros sonoros mientras monitorizo servidores, analizo configuraciones o monto componentes.</p>
-        </article>
+        <div id="devlog-list" class="devlog-list"></div>
       </div>
     </section>
 
+    <!-- LINKS -->
+    <section id="links" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="links.title">Links</h2>
+          <span class="section-kicker" data-i18n="links.kicker">04 // Profiles &amp; contact</span>
+        </div>
+
+        <div class="links-grid">
+          <a href="https://github.com/ruuiii-tk" target="_blank" rel="noopener noreferrer" class="link-card">
+            <div class="link-card-main">
+              <span class="link-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="currentColor"><path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.57.11.78-.25.78-.55 0-.27-.01-1.17-.02-2.13-3.2.7-3.88-1.36-3.88-1.36-.52-1.33-1.28-1.68-1.28-1.68-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.76 2.7 1.25 3.36.96.1-.75.4-1.25.73-1.54-2.55-.29-5.23-1.28-5.23-5.68 0-1.25.45-2.28 1.19-3.08-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.78 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.08 0 4.41-2.69 5.38-5.25 5.67.41.36.78 1.06.78 2.14 0 1.55-.01 2.79-.01 3.17 0 .31.21.67.79.55A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/></svg>
+              </span>
+              <div>
+                <span class="link-card-title" data-i18n="links.githubTitle">GitHub</span>
+                <span class="link-card-handle" data-i18n="links.githubDesc">@ruuiii-tk · Source trees, releases &amp; wikis</span>
+              </div>
+            </div>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+
+          <a href="https://xdaforums.com/m/ruuiii-tk.13477251/" target="_blank" rel="noopener noreferrer" class="link-card">
+            <div class="link-card-main">
+              <span class="link-card-icon" aria-hidden="true">
+                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/><path d="M8 9h8M8 13h5"/></svg>
+              </span>
+              <div>
+                <span class="link-card-title" data-i18n="links.xdaTitle">XDA Forums</span>
+                <span class="link-card-handle" data-i18n="links.xdaDesc">ruuiii-tk · Android development threads &amp; community</span>
+              </div>
+            </div>
+            <span class="link-arrow" aria-hidden="true">↗</span>
+          </a>
+        </div>
+      </div>
+    </section>
   </main>
 
-  <!-- ========================================== -->
-  <!-- PIE DE PÁGINA (FOOTER)                     -->
-  <!-- Vías de contacto y créditos                -->
-  <!-- ========================================== -->
-  <footer class="pie-pagina" id="contacto">
-    <div class="contenedor pie-contenido">
-      <div class="pie-info">
-        <h3>Contacto</h3>
-        <p>¿Interesado en hablar de sistemas, redes, hardware o futuros proyectos?</p>
-        <p>Email: <a href="mailto:ivan.asir@quevedo.es">ivan.asir@quevedo.es</a></p>
-      </div>
-      <div class="pie-creditos">
-        <p>&copy; 2026 Iván · 2º ASIR (IES Francisco de Quevedo)</p>
-        <p class="nota-tecnica">Web personal centrada en administración de sistemas e infraestructura.</p>
-      </div>
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.left">rui. // Iván — Systems, Hardware &amp; SOVR</span>
     </div>
   </footer>
 
-  <!-- Enlace al archivo de interactividad JavaScript -->
-  <script src="script.js"></script>
+  <script src="/assets/devlog-data.js"></script>
+  <script src="/assets/wiki-data.js"></script>
+  <script src="/assets/app.js"></script>
 </body>
 </html>

@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Wiki · SOVR // rui.</title>
+  <meta name="description" content="SOVR Hardware Wiki: complete IC, sensor, display, power, and audio audit for Galaxy A50, S10/S10+, and Tab A8.">
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('rui-theme');
+        var theme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+        var lang = navLang.indexOf('es') === 0 ? 'es' : 'en';
+        document.documentElement.setAttribute('lang', lang);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="wiki">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-mark" data-spa-link>rui.</a>
+
+      <div class="header-actions">
+        <a href="/sovr/" id="header-nav-pill" class="nav-pill" data-spa-link data-i18n="nav.toSovrBack">← SOVR</a>
+
+        <button type="button" id="theme-toggle" class="theme-btn" data-i18n-aria="aria.themeToggle" aria-label="Toggle light or dark theme">
+          <svg class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <mask id="theme-moon-mask">
+                <rect x="0" y="0" width="24" height="24" fill="white" />
+                <circle class="moon-mask-circle" cx="12" cy="12" r="5.5" fill="black" />
+              </mask>
+            </defs>
+            <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)" />
+            <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="2" x2="12" y2="4.2" />
+              <line x1="12" y1="19.8" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.49" y2="6.49" />
+              <line x1="17.51" y1="17.51" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4.2" y2="12" />
+              <line x1="19.8" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.49" y2="17.51" />
+              <line x1="17.51" y1="6.49" x2="19.07" y2="4.93" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <section class="wiki-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="wiki.eyebrow">SOVR // Kernel &amp; Hardware Wiki</span>
+        <h1 class="sovr-hero-title" data-i18n="wiki.title">Kernel engineering &amp; hardware audit.</h1>
+        <p class="hero-lead" data-i18n="wiki.lead">
+          Technical documentation of what was engineered in each SOVR kernel alongside a full hardware breakdown verified against official Samsung Device Trees.
+        </p>
+
+        <div id="wiki-tabs" class="wiki-tabs" role="tablist" aria-label="Devices"></div>
+      </div>
+    </section>
+
+    <section class="section">
+      <div class="container">
+        <div id="wiki-device-view"></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.left">rui. // Iván — Systems, Hardware &amp; SOVR</span>
+    </div>
+  </footer>
+
+  <script src="/assets/devlog-data.js"></script>
+  <script src="/assets/wiki-data.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>

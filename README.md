@@ -1,75 +1,31 @@
-<div align="center">
+# rui. — Personal Portfolio & SOVR Hub
 
-# 🚀 Web Personal - Iván | 2º ASIR
+Static personal portfolio for **Iván (Rui / `@ruuiii-tk`)**, hosted at [ruuiii-tk.github.io](https://ruuiii-tk.github.io/).
 
-### *Infraestructura, Sistemas en Red, Hardware y Ciberseguridad*
-
-[![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-Sitio%20Web%20Publicado-brightgreen?style=for-the-badge&logo=github)](https://ruuiii-tk.github.io/)
-[![IES Francisco de Quevedo](https://img.shields.io/badge/IES-Francisco%20de%20Quevedo-blue?style=for-the-badge)](https://www.iesfranciscodequevedo.es/)
-
-</div>
-
----
-
-## 📖 Descripción del Proyecto
-
-Esta **web personal** ha sido diseñada y desarrollada como parte del módulo formativo de 2º de **ASIR (Administración de Sistemas Informáticos en Red)** en el **IES Francisco de Quevedo**.
-
-El sitio presenta un perfil técnico enfocado en la administración de sistemas, montaje y optimización de hardware, despliegue de redes, securización de infraestructuras y soberanía tecnológica.
-
-### 🌐 Enlace a la Web Publicada
-
-🔗 **Sitio en vivo:** [https://ruuiii-tk.github.io/](https://ruuiii-tk.github.io/)
-
----
-
-## 🎯 Características Principales
-
-- **Diseño Moderno y Responsivo**: Adaptado para su visualización óptima en ordenadores de sobremesa, portátiles, tablets y dispositivos móviles.
-- **Alternador de Tema (Modo Oscuro / Modo Claro)**: Implementado en JavaScript nativo con persistencia del estado en `localStorage` del navegador.
-- **Navegación Fluida (Smooth Scroll)**: Menú superior fijo con enlaces rápidos a las distintas secciones (`#sobre-mi`, `#lo-que-he-hecho`, `#me-gusta`, `#contacto`).
-- **Arquitectura Limpia**: Separación estricta de estructura (HTML5 semántico), estilos (CSS3 modular con variables) y lógica (Vanilla JavaScript).
-
----
-
-## 🛠️ Stack Tecnológico
-
-<div align="center">
-
-![HTML5](https://img.shields.io/badge/HTML5-E34F26?style=for-the-badge&logo=html5&logoColor=white)
-![CSS3](https://img.shields.io/badge/CSS3-1572B6?style=for-the-badge&logo=css3&logoColor=white)
-![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?style=for-the-badge&logo=javascript&logoColor=black)
-![Git](https://img.shields.io/badge/Git-F05032?style=for-the-badge&logo=git&logoColor=white)
-![GitHub Pages](https://img.shields.io/badge/GitHub%20Pages-222222?style=for-the-badge&logo=githubpages&logoColor=white)
-
-</div>
-
----
-
-## 📂 Estructura del Repositorio
+## Structure
 
 ```text
-├── index.html       # Estructura semántica de la página y contenido
-├── style.css        # Hoja de estilos con variables CSS, modo claro/oscuro y diseño adaptativo
-├── script.js        # Lógica interactiva para el cambio de tema y persistencia
-├── README.md        # Documentación del proyecto y enlaces de entrega
-└── notas.txt        # Ficha personal y requerimientos del proyecto
+├── index.html             # Main portfolio (bio, focus areas, SOVR spotlight, devlog, links)
+├── sovr/
+│   ├── index.html         # Dedicated SOVR page (vision vs. reality, device matrix, beta testers)
+│   └── wiki/
+│       └── index.html     # Audited Hardware Wiki (Galaxy A50, S10/S10+, Tab A8)
+└── assets/
+    ├── styles.css         # Monochrome high-contrast stylesheet (auto light/dark + manual toggle)
+    ├── devlog-data.js     # Bilingual devlog entries (ES / EN)
+    ├── wiki-data.js       # Audited hardware component database (ES / EN)
+    ├── app.js             # OS theme/language detection, i18n, seamless transitions & wiki UI
+    └── devices/           # Official Samsung press renders (a50.png, s10.png, tab-a8.png)
 ```
 
----
+## Features
 
-## 🚀 Despliegue en GitHub Pages
+- **Automatic Theme & Language Detection:** Reads browser/OS preferences (`prefers-color-scheme` and `navigator.language`) on load and persists manual overrides in `localStorage`.
+- **Zero Build Step:** Pure HTML, CSS, and vanilla JavaScript ready for direct deployment on GitHub Pages.
+- **Hardware Wiki:** Full IC/sensor/display/PMIC/audio audit verified against Samsung kernel Device Trees, with category filtering, instant search, and device press photo slots.
 
-El proyecto está configurado para desplegarse automáticamente mediante **GitHub Pages**:
+## Local Preview
 
-1. Repositorio: `ruuiii-tk.github.io`
-2. Rama de publicación: `main`
-3. Carpeta raíz: `/ (root)`
-4. URL pública: `https://ruuiii-tk.github.io/`
-
----
-
-## 👤 Autor
-
-- **Iván** - Estudiante de 2º de ASIR en el IES Francisco de Quevedo
-- **GitHub:** [@ruuiii-tk](https://github.com/ruuiii-tk)
+```bash
+python3 -m http.server 8765
+```

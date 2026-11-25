@@ -1,0 +1,352 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SOVR // rui.</title>
+  <meta name="description" content="SOVR Project: low-level Linux kernels, sanitized Android systems, and supported device matrix by Rui (ruuiii-tk).">
+
+  <script>
+    (function () {
+      try {
+        var savedTheme = localStorage.getItem('rui-theme');
+        var theme = savedTheme || (window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
+        document.documentElement.setAttribute('data-theme', theme);
+        var navLang = ((navigator.languages && navigator.languages[0]) || navigator.language || 'en').toLowerCase();
+        var lang = navLang.indexOf('es') === 0 ? 'es' : 'en';
+        document.documentElement.setAttribute('lang', lang);
+      } catch (e) {}
+    })();
+  </script>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Space+Grotesk:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/assets/styles.css">
+</head>
+<body data-page="sovr">
+
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="/" class="brand-mark" data-spa-link>rui.</a>
+
+      <div class="header-actions">
+        <a href="/" id="header-nav-pill" class="nav-pill" data-spa-link data-i18n="nav.toHome">← Home</a>
+
+        <button type="button" id="theme-toggle" class="theme-btn" data-i18n-aria="aria.themeToggle" aria-label="Toggle light or dark theme">
+          <svg class="theme-icon" width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+            <defs>
+              <mask id="theme-moon-mask">
+                <rect x="0" y="0" width="24" height="24" fill="white" />
+                <circle class="moon-mask-circle" cx="12" cy="12" r="5.5" fill="black" />
+              </mask>
+            </defs>
+            <circle class="sun-core" cx="12" cy="12" r="5" fill="currentColor" mask="url(#theme-moon-mask)" />
+            <g class="sun-rays" stroke="currentColor" stroke-width="2" stroke-linecap="round">
+              <line x1="12" y1="2" x2="12" y2="4.2" />
+              <line x1="12" y1="19.8" x2="12" y2="22" />
+              <line x1="4.93" y1="4.93" x2="6.49" y2="6.49" />
+              <line x1="17.51" y1="17.51" x2="19.07" y2="19.07" />
+              <line x1="2" y1="12" x2="4.2" y2="12" />
+              <line x1="19.8" y1="12" x2="22" y2="12" />
+              <line x1="4.93" y1="19.07" x2="6.49" y2="17.51" />
+              <line x1="17.51" y1="6.49" x2="19.07" y2="4.93" />
+            </g>
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- SOVR HERO -->
+    <section class="sovr-hero">
+      <div class="container">
+        <span class="eyebrow" data-i18n="sovrPage.eyebrow">SOVR // Kernel Lab &amp; Hardware</span>
+        <h1 class="sovr-hero-title" data-i18n="sovrPage.title">Giving control back over mobile silicon.</h1>
+        <p class="hero-lead" data-i18n="sovrPage.lead">
+          An open low-level engineering initiative to fight artificial obsolescence with modern Linux kernels, zero OEM telemetry, and transparent documentation.
+        </p>
+        <div class="hero-actions">
+          <a href="#devices" class="btn btn-primary" data-i18n="sovrPage.ctaDevices">Jump to devices ↓</a>
+          <a href="/sovr/wiki/" class="btn btn-ghost" data-spa-link data-i18n="sovrPage.ctaWiki">Kernel &amp; Hardware Wiki →</a>
+          <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-A50" target="_blank" rel="noopener noreferrer" class="btn btn-ghost" data-i18n="sovrPage.ctaGithub">Main repo (A50) ↗</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- REALITY VS VISION -->
+    <section id="vision" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="vision.title">Today vs. Long-term vision</h2>
+          <span class="section-kicker" data-i18n="vision.kicker">01 // Ground truth &amp; roadmap</span>
+        </div>
+
+        <div class="vision-grid">
+          <article class="vision-card">
+            <span class="vision-label" data-i18n="vision.nowLabel">Today // Active builds</span>
+            <h3 data-i18n="vision.nowTitle">SOVR Kernel v4.2 on A50 and upcoming releases</h3>
+            <p data-i18n="vision.nowDesc">
+              The current flagship branch is Samsung Galaxy A50 (v4.2 stable built on Mint Kernel + OpenELA 4.14.357, compiled with Clang 23.1.5 + ThinLTO). Alongside it are the Galaxy S10 series (v3.3 on Samsung OSRC + Clang 23.1.5) and Galaxy Tab A8 (v1.1 on OSRC 4.14.199).
+            </p>
+          </article>
+
+          <article class="vision-card">
+            <span class="vision-label" data-i18n="vision.futureLabel">Horizon // Roadmap</span>
+            <h3 data-i18n="vision.futureTitle">Cross-variant stability, clean ROMs &amp; design</h3>
+            <p data-i18n="vision.futureDesc">
+              The immediate objective is validating builds across AOSP and multiple One UI versions and device variants. Longer term, the focus is on sanitized ROMs and maintaining a grounded systems engineering notebook.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- DEVICES & WIKIS -->
+    <section id="devices" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="devices.title">Devices &amp; Wikis</h2>
+          <span class="section-kicker" data-i18n="devices.kicker">02 // Support matrix</span>
+        </div>
+
+        <div class="devices-matrix">
+          <!-- GALAXY A50 -->
+          <article class="device-card">
+            <div>
+              <div class="device-card-head">
+                <div>
+                  <h3 class="device-name">Samsung Galaxy A50</h3>
+                  <span class="device-code">a50 // SM-A505x</span>
+                </div>
+                <span class="status-badge status-stable" data-release-badge="a50">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="dev.a50.badge">v4.2 Stable</span>
+                </span>
+              </div>
+
+              <ul class="spec-list">
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSoC">SoC</span>
+                  <span class="spec-v">Samsung Exynos 9610 (ARM64)</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specKernel">Kernel</span>
+                  <span class="spec-v">Linux 4.14.357-openela · Clang 23.1.5</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSupport">Support</span>
+                  <span class="spec-v" data-i18n="dev.a50.support">One UI &amp; GSIs (A11–A16)</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specStatus">Status</span>
+                  <span class="spec-v" data-i18n="dev.a50.state">Mint base · v4.2 live</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="device-actions" data-release-actions="a50">
+              <a href="/sovr/wiki/#a50" class="btn-sm btn-primary" data-spa-link data-i18n="dev.btnWiki">Open Wiki →</a>
+              <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-A50" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost" data-i18n="dev.a50.btnRepo">Source &amp; Docs ↗</a>
+              <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-A50/releases" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost" data-release-link="a50" data-i18n="dev.a50.btnReleases">ZIP Releases ↗</a>
+            </div>
+          </article>
+
+          <!-- GALAXY S10 -->
+          <article class="device-card">
+            <div>
+              <div class="device-card-head">
+                <div>
+                  <h3 class="device-name">Samsung Galaxy S10 Series</h3>
+                  <span class="device-code">beyondxlte</span>
+                </div>
+                <span class="status-badge status-wip" data-release-badge="s10">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="dev.s10.badge">v3.3 · Very soon</span>
+                </span>
+              </div>
+
+              <ul class="spec-list">
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSoC">SoC</span>
+                  <span class="spec-v">Samsung Exynos 9820 (ARM64)</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specKernel">Kernel</span>
+                  <span class="spec-v">Linux 4.14.357-openela · Clang 23.1.5</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSupport">Support</span>
+                  <span class="spec-v" data-i18n="dev.s10.support">One UI &amp; GSIs / AOSP</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specStatus">Status</span>
+                  <span class="spec-v" data-i18n="dev.s10.state">Samsung OSRC base · Releasing soon</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="device-actions" data-release-actions="s10">
+              <a href="/sovr/wiki/#s10" class="btn-sm btn-primary" data-spa-link data-i18n="dev.btnWiki">Open Wiki →</a>
+              <span class="btn-disabled" data-i18n="dev.s10.btnSoon">Releasing very soon</span>
+            </div>
+          </article>
+
+          <!-- GALAXY TAB A8 -->
+          <article class="device-card">
+            <div>
+              <div class="device-card-head">
+                <div>
+                  <h3 class="device-name">Samsung Galaxy Tab A8</h3>
+                  <span class="device-code">gta8 / gta8wifi</span>
+                </div>
+                <span class="status-badge status-wip" data-release-badge="tab-a8">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="dev.taba8.badge">In Development</span>
+                </span>
+              </div>
+
+              <ul class="spec-list">
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSoC">SoC</span>
+                  <span class="spec-v">Unisoc Tiger T618 (ARM64)</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specKernel">Kernel</span>
+                  <span class="spec-v">Linux 4.14.199 · Clang 11.0.1</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSupport">Support</span>
+                  <span class="spec-v" data-i18n="dev.taba8.support">One UI / Stock (v1.1)</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specStatus">Status</span>
+                  <span class="spec-v" data-i18n="dev.taba8.state">Samsung OSRC base · ZSTD + Maple + KSU</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="device-actions" data-release-actions="tab-a8">
+              <a href="/sovr/wiki/#tab-a8" class="btn-sm btn-primary" data-spa-link data-i18n="dev.btnWiki">Open Wiki →</a>
+              <span class="btn-disabled" data-i18n="dev.taba8.btnSoon">In active development</span>
+            </div>
+          </article>
+
+          <!-- GALAXY TAB 3 10.1 -->
+          <article class="device-card">
+            <div>
+              <div class="device-card-head">
+                <div>
+                  <h3 class="device-name">Samsung Galaxy Tab 3 10.1</h3>
+                  <span class="device-code">santos10wifi</span>
+                </div>
+                <span class="status-badge status-muted">
+                  <span class="status-dot" aria-hidden="true"></span>
+                  <span data-i18n="dev.tab3.badge">Legacy PoC</span>
+                </span>
+              </div>
+
+              <ul class="spec-list">
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSoC">SoC</span>
+                  <span class="spec-v">Intel Atom Z2560 (x86)</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specKernel">Kernel</span>
+                  <span class="spec-v">Linux 3.4.x-sovr</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specSupport">Support</span>
+                  <span class="spec-v" data-i18n="dev.tab3.support">x86 silicon revival</span>
+                </li>
+                <li>
+                  <span class="spec-k" data-i18n="dev.specStatus">Status</span>
+                  <span class="spec-v" data-i18n="dev.tab3.state">Private proof of concept</span>
+                </li>
+              </ul>
+            </div>
+
+            <div class="device-actions">
+              <span class="btn-disabled" data-i18n="dev.tab3.btnSoon">Internal PoC</span>
+            </div>
+          </article>
+        </div>
+
+        <!-- BETA TESTERS CALLOUT -->
+        <div class="testers-banner">
+          <div class="testers-copy">
+            <span class="testers-label" data-i18n="testers.label">Open testing</span>
+            <h3 data-i18n="testers.title">Looking for Beta Testers</h3>
+            <p data-i18n="testers.desc">
+              If you own a Galaxy A50, S10/S10+, or Tab A8 and want to help test builds on AOSP or different One UI versions, it would be a huge help to ensure real stability across every variant.
+            </p>
+          </div>
+          <div class="testers-actions">
+            <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-A50/issues" target="_blank" rel="noopener noreferrer" class="btn-sm btn-primary" data-i18n="testers.btnGithub">Join via GitHub ↗</a>
+            <a href="https://xdaforums.com/m/ruuiii-tk.13477251/" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost" data-i18n="testers.btnXda">Reach out on XDA ↗</a>
+          </div>
+        </div>
+
+        <p class="wiki-note" data-i18n="devices.wikiNote">
+          The full component-by-component audit lives in the integrated Hardware Wiki, while flashing guides and ZIP releases stay on GitHub alongside the kernel source code.
+        </p>
+      </div>
+    </section>
+
+    <!-- PRINCIPLES -->
+    <section id="principles" class="section">
+      <div class="container">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="principles.title">Core Principles</h2>
+          <span class="section-kicker" data-i18n="principles.kicker">03 // Engineering criteria</span>
+        </div>
+
+        <div class="principles-grid">
+          <article class="card">
+            <span class="principle-num">01 // TELEMETRY</span>
+            <h3 class="card-title" data-i18n="p1.title">Zero hidden telemetry</h3>
+            <p class="card-desc" data-i18n="p1.desc">
+              Removing OEM diagnostic drivers that burn CPU cycles and log background analytics.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="principle-num">02 // MEMORY</span>
+            <h3 class="card-title" data-i18n="p2.title">MGLRU &amp; ZSTD memory</h3>
+            <p class="card-desc" data-i18n="p2.desc">
+              Multi-generational page reclaim and ZSTD ZRAM compression for smooth multitasking.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="principle-num">03 // SECURITY</span>
+            <h3 class="card-title" data-i18n="p3.title">SuSFS VFS &amp; SELinux</h3>
+            <p class="card-desc" data-i18n="p3.desc">
+              In-kernel VFS mount isolation while keeping SELinux Enforcing and Knox RKP pointers intact.
+            </p>
+          </article>
+
+          <article class="card">
+            <span class="principle-num">04 // COMPILER</span>
+            <h3 class="card-title" data-i18n="p4.title">Clang 23.1.5 &amp; ThinLTO</h3>
+            <p class="card-desc" data-i18n="p4.desc">
+              Compiled with ClangBuiltLinux LLVM 23 and ThinLTO on Exynos, while keeping Clang 11.0.1 where proprietary module ABI requires it.
+            </p>
+          </article>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <span data-i18n="footer.left">rui. // Iván — Systems, Hardware &amp; SOVR</span>
+    </div>
+  </footer>
+
+  <script src="/assets/devlog-data.js"></script>
+  <script src="/assets/wiki-data.js"></script>
+  <script src="/assets/app.js"></script>
+</body>
+</html>
