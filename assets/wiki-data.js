@@ -8,20 +8,20 @@ window.SOVR_WIKI = [
     models: 'SM-A505F / FN / G / GN / N',
     statusType: 'stable',
     statusBadge: {
-      es: 'v4.2 Estable',
-      en: 'v4.2 Stable'
+      es: 'v4.3 Estable',
+      en: 'v4.3 Stable'
     },
     upstreamBase: {
-      es: 'Mint Kernel (TenSeventy7) + OpenELA 4.14.357 (sync 4.19.324 ELTS)',
-      en: 'Mint Kernel (TenSeventy7) + OpenELA 4.14.357 (sync 4.19.324 ELTS)'
+      es: 'Mint Kernel (TenSeventy7) + OpenELA 4.14.357 (sync 4.19.325 ELTS)',
+      en: 'Mint Kernel (TenSeventy7) + OpenELA 4.14.357 (sync 4.19.325 ELTS)'
     },
     toolchain: 'Clang 23.1.5 (LLVM 23) + LLD + ThinLTO',
     kernelBase: 'Linux 4.14.357-openela',
     repoUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-A50',
     releasesUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-A50/releases',
     summary: {
-      es: 'Dispositivo principal de SOVR. Construido sobre la base Mint Kernel de la comunidad y rebasado progresivamente de Linux 4.14.223 hasta 4.14.357-openela + ELTS con Clang 23.1.5, SELinux Enforcing estricto en los 8 builds y aislamiento por versión de Mali DDK.',
-      en: 'SOVR flagship reference device. Built on the community Mint Kernel baseline and incrementally rebased from Linux 4.14.223 up to 4.14.357-openela + ELTS with Clang 23.1.5, strict SELinux Enforcing across all 8 builds, and per-target Mali DDK isolation.'
+      es: 'Dispositivo principal de SOVR. Construido sobre Mint Kernel y rebasado hasta Linux 4.14.357-openela + ELTS (sync 4.19.325) con Clang 23.1.5 + ThinLTO, gobernador TEO, ZSTD 6.6, MGLRU + compactación proactiva, hardening v4.3 (SW_TTBR0_PAN, init_on_alloc, ZERO_CALL_USED_REGS) y SELinux Enforcing en los 8 builds.',
+      en: 'SOVR flagship reference device. Built on Mint Kernel and rebased to Linux 4.14.357-openela + ELTS (sync 4.19.325) with Clang 23.1.5 + ThinLTO, TEO cpuidle, Linux 6.6 ZSTD, MGLRU + proactive compaction, v4.3 hardening (SW_TTBR0_PAN, init_on_alloc, ZERO_CALL_USED_REGS), and SELinux Enforcing across all 8 builds.'
     },
     gallery: {
       defaultModel: 'a50',
@@ -53,15 +53,15 @@ window.SOVR_WIKI = [
           {
             label: { es: 'Rebase incremental LTS', en: 'Incremental LTS rebase' },
             text: {
-              es: 'Sincronización progresiva 4.14.223 → 4.14.230 → 4.14.275 → 4.14.336 → 4.14.357-openela (sync 4.19.324 ELTS), preservando drivers críticos de Samsung Exynos 9610 en i2c-s3c2410, dwc3/gadget, f_ncm composite, exynos-iommu, rt5665, serial/samsung.c, futex, ext4 xattr y f2fs discard.',
-              en: 'Incremental sync 4.14.223 → 4.14.230 → 4.14.275 → 4.14.336 → 4.14.357-openela (sync 4.19.324 ELTS), preserving critical Exynos 9610 Samsung drivers across i2c-s3c2410, dwc3/gadget, composite f_ncm, exynos-iommu, rt5665, serial/samsung.c, futex, ext4 xattr, and f2fs discard.'
+              es: 'Sincronización progresiva 4.14.223 → 4.14.230 → 4.14.275 → 4.14.336 → 4.14.357-openela (sync 4.19.325 ELTS), rutinas ARM Optimized modernizadas con compatibilidad __iomem BSP y drivers Exynos 9610 intactos en i2c-s3c2410, dwc3/gadget, f_ncm, exynos-iommu, rt5665, futex, ext4 y f2fs.',
+              en: 'Incremental sync 4.14.223 → 4.14.230 → 4.14.275 → 4.14.336 → 4.14.357-openela (sync 4.19.325 ELTS), modernized ARM Optimized Routines preserving 4.14 __iomem BSP compatibility, and Exynos 9610 drivers across i2c-s3c2410, dwc3/gadget, f_ncm, exynos-iommu, rt5665, futex, ext4, and f2fs.'
             }
           },
           {
             label: { es: 'Cadena de compilación', en: 'Compiler progression' },
             text: {
-              es: 'Migración desde AOSP Clang 14.0.6 → 17.0.2 (--apply-dynamic-relocs) → LLVM 24 → ClangBuiltLinux Clang 23.1.5 + LLD 23.1.5 con ThinLTO, -O3, --icf=safe y flags Cortex-A73 (-march=armv8-a+crypto+crc+sha2+aes -mcpu=cortex-a73+crypto+crc+sha2+aes).',
-              en: 'Migrated from AOSP Clang 14.0.6 → 17.0.2 (--apply-dynamic-relocs) → LLVM 24 → ClangBuiltLinux Clang 23.1.5 + LLD 23.1.5 with ThinLTO, -O3, --icf=safe, and Cortex-A73 flags (-march=armv8-a+crypto+crc+sha2+aes -mcpu=cortex-a73+crypto+crc+sha2+aes).'
+              es: 'Migración desde AOSP Clang 14.0.6 → 17.0.2 → LLVM 24 → ClangBuiltLinux Clang 23.1.5 + LLD 23.1.5 con ThinLTO, -O2 equilibrado, --icf=safe, prohibición de FP/NEON en codegen LTO y flags Cortex-A73 (-march=armv8-a+crypto+crc+sha2+aes).',
+              en: 'Migrated from AOSP Clang 14.0.6 → 17.0.2 → LLVM 24 → ClangBuiltLinux Clang 23.1.5 + LLD 23.1.5 with ThinLTO, balanced -O2, --icf=safe, FP/NEON forbidden in LTO codegen, and Cortex-A73 flags (-march=armv8-a+crypto+crc+sha2+aes).'
             }
           }
         ]
@@ -90,10 +90,10 @@ window.SOVR_WIKI = [
             }
           },
           {
-            label: { es: 'Hardening & CVEs', en: 'Hardening & CVEs' },
+            label: { es: 'Hardening v4.3 & CVEs', en: 'v4.3 Hardening & CVEs' },
             text: {
-              es: 'FORTIFY_SOURCE, SLAB_FREELIST_HARDENED + randomization, REFCOUNT_FULL, Yama ptrace, Clang stack zero-init, BPF_JIT_HARDEN, BPF_UNPRIV_DEFAULT_OFF=y, DEFAULT_MMAP_MIN_ADDR=32768, ASLR 24 bits, SCHED_STACK_END_CHECK, DEBUG_LIST y parches CVE-2024-50302 (HID), CVE-2024-53104 (UVC) y CVE-2024-53197 (USB audio).',
-              en: 'FORTIFY_SOURCE, SLAB_FREELIST_HARDENED + randomization, REFCOUNT_FULL, Yama ptrace, Clang stack zero-init, BPF_JIT_HARDEN, BPF_UNPRIV_DEFAULT_OFF=y, DEFAULT_MMAP_MIN_ADDR=32768, 24-bit ASLR, SCHED_STACK_END_CHECK, DEBUG_LIST, plus CVE-2024-50302 (HID), CVE-2024-53104 (UVC), and CVE-2024-53197 (USB audio).'
+              es: 'SW_TTBR0_PAN, SLAB sin fusión + freelist randomization, init_on_alloc, ZERO_CALL_USED_REGS, aleatorización de stack por syscall, FORTIFY_SOURCE, REFCOUNT_FULL, Yama ptrace, BPF_JIT_HARDEN, BPF_UNPRIV_DEFAULT_OFF=y, ASLR 24 bits, DEBUG_LIST, spoofer /proc/cmdline y CVEs 2024-50302/53104/53197.',
+              en: 'SW_TTBR0_PAN, unmerged SLAB + freelist randomization, init_on_alloc, ZERO_CALL_USED_REGS, per-syscall kstack randomization, FORTIFY_SOURCE, REFCOUNT_FULL, Yama ptrace, BPF_JIT_HARDEN, BPF_UNPRIV_DEFAULT_OFF=y, 24-bit ASLR, DEBUG_LIST, /proc/cmdline spoofer, and CVEs 2024-50302/53104/53197.'
             }
           }
         ]
@@ -122,10 +122,10 @@ window.SOVR_WIKI = [
             }
           },
           {
-            label: { es: 'Fixes Exynos upstream', en: 'Exynos driver fixes' },
+            label: { es: 'Fixes Exynos & SHRP', en: 'Exynos & SHRP fixes' },
             text: {
-              es: 'Eliminación de bucle infinito en suspend en exynos-acme, corrección de fuga QoS entre clústeres en exynos-ufc y truncamiento de nombres en exynos64 cpuidle.',
-              en: 'Killed suspend infinite loop in exynos-acme, fixed cross-cluster QoS leak in exynos-ufc, and resolved state-name truncation in exynos64 cpuidle.'
+              es: 'Eliminación de bucle en suspend en exynos-acme, fix QoS en exynos-ufc, truncamiento en exynos64 cpuidle, accesos __iomem (memcpy_toio/memset_io) en SRAM ACPM y CHUB/nanohub, PM_DEBUG, defconfigs sincronizados y lookup DTB en SHRP (a505*).',
+              en: 'Killed suspend loop in exynos-acme, fixed exynos-ufc QoS leak, resolved exynos64 cpuidle truncation, added __iomem SRAM helpers on Exynos ACPM and CHUB/nanohub, enabled PM_DEBUG, synced defconfigs, and fixed SHRP DTB lookup (a505*).'
             }
           }
         ]
@@ -154,10 +154,10 @@ window.SOVR_WIKI = [
             }
           },
           {
-            label: { es: 'GPU Mali & Térmica', en: 'Mali GPU & Thermals' },
+            label: { es: 'TEO CPUIdle & GPU Mali', en: 'TEO CPUIdle & Mali GPU' },
             text: {
-              es: '+5 °C de margen térmico en DTS, devfreq simpleinteractive desanclado de CPU0 y Mali-G72 DVFS hasta 845 MHz con gobernador coarse_demand.',
-              en: '+5 °C DTS thermal headroom, devfreq simpleinteractive unbound from CPU0, and Mali-G72 DVFS scaling up to 845 MHz with coarse_demand.'
+              es: 'Backport del gobernador CPUIdle TEO como predeterminado en exynos_idle3, +5 °C de margen térmico en DTS, devfreq simpleinteractive desanclado de CPU0 y Mali-G72 DVFS hasta 845 MHz con coarse_demand.',
+              en: 'Backported TEO CPUIdle governor set as default on exynos_idle3, +5 °C DTS thermal headroom, devfreq simpleinteractive unbound from CPU0, and Mali-G72 DVFS up to 845 MHz with coarse_demand.'
             }
           }
         ]
@@ -172,10 +172,10 @@ window.SOVR_WIKI = [
         },
         items: [
           {
-            label: { es: 'MGLRU & ZRAM ZSTD', en: 'MGLRU & ZSTD ZRAM' },
+            label: { es: 'MGLRU, ZSTD 6.6 & Compaction', en: 'MGLRU, ZSTD 6.6 & Compaction' },
             text: {
-              es: 'Multi-Gen LRU (MGLRU) + ZRAM ZSTD multi-stream + ZRAM Writeback, watermark_scale_factor=200, WBT activado y KSM deshabilitado para evitar sobrecarga CPU.',
-              en: 'Multi-Gen LRU (MGLRU) + multi-stream ZSTD ZRAM + ZRAM Writeback, watermark_scale_factor=200, WBT enabled, and KSM purged.'
+              es: 'MGLRU con fixes upstream per-zone/zsmalloc, ZSTD actualizado a Linux 6.6 (v1.5.2+ con fix ZSTD_FALLTHROUGH para Mali r38p1) + ZRAM Writeback, compactación proactiva, watermark_boost y MADV_COLD/MADV_PAGEOUT/process_madvise().',
+              en: 'MGLRU with upstream per-zone/zsmalloc fixes, Linux 6.6 ZSTD (v1.5.2+ with Mali r38p1 ZSTD_FALLTHROUGH fix) + ZRAM Writeback, proactive compaction, watermark_boost, and MADV_COLD/MADV_PAGEOUT/process_madvise().'
             }
           },
           {
@@ -188,8 +188,8 @@ window.SOVR_WIKI = [
           {
             label: { es: 'Red & Audio', en: 'Network & Audio' },
             text: {
-              es: 'fq_codel por defecto (+ CAKE portado a Linux 4.14) + Google BBR + WireGuard v1.0.0 (blake2s unificado); Boeffla Sound Control / Flar2 para ajuste de audio.',
-              en: 'Default fq_codel qdisc (+ CAKE backported to 4.14) + Google BBR + WireGuard v1.0.0 (core blake2s); Boeffla Sound Control / Flar2 gain tuning.'
+              es: 'fq_codel por defecto (+ CAKE) + Google BBR + TCP SYN cookies y RFC1337 activos por defecto (mayor margen auto-tuning TCP) + WireGuard v1.0.0; Boeffla Sound Control / Flar2.',
+              en: 'Default fq_codel (+ CAKE) + Google BBR + TCP SYN cookies & RFC1337 enabled by default (higher TCP auto-tuning share) + WireGuard v1.0.0; Boeffla Sound Control / Flar2.'
             }
           }
         ]
@@ -228,6 +228,8 @@ window.SOVR_WIKI = [
       }
     ],
     commitTimeline: [
+      { sha: '103558f', date: '2026-12-02', tag: 'ak3', text: { es: 'Fix de búsqueda de partición DTB en SHRP y soporte de nombres a505* en AnyKernel3.', en: 'Fixed SHRP DTB partition lookup and added a505* device names in AnyKernel3.' } },
+      { sha: 'daaffe1', date: '2026-11-29', tag: 'v4.3', text: { es: 'TEO cpuidle, ZSTD 6.6, MGLRU + compactación proactiva + process_madvise, SW_TTBR0_PAN/init_on_alloc/ZERO_CALL_USED_REGS, SYN cookies y fixes __iomem ACPM/CHUB.', en: 'TEO cpuidle, Linux 6.6 ZSTD, MGLRU + proactive compaction + process_madvise, SW_TTBR0_PAN/init_on_alloc/ZERO_CALL_USED_REGS, SYN cookies & __iomem ACPM/CHUB fixes.' } },
       { sha: 'e87fe99', date: '2026-11-15', tag: 'v4.2', text: { es: 'All-Enforcing, Clang 23.1.5 + ThinLTO, CVE-2024-50302/53104/53197, fq_codel y aislamiento Mali R26P0/R32P1/R38P1.', en: 'All-Enforcing, Clang 23.1.5 + ThinLTO, CVE-2024-50302/53104/53197, fq_codel & Mali R26P0/R32P1/R38P1 isolation.' } },
       { sha: 'fc42e5b', date: '2026-11-07', tag: 'fix', text: { es: 'Fallback startup_old.tzar en TZDEV para variantes SM-A505F sin NFC y silenciamiento de probe F2FS.', en: 'Added TZDEV startup_old.tzar fallback for non-NFC SM-A505F variants and silenced F2FS probe noise.' } },
       { sha: '1c14a47', date: '2026-11-03', tag: 'v4.1-final', text: { es: 'Fixes DTB EROFS para One UI 6 (eliminación de nodo product conflictivo), TZDEV asíncrono y VINTF FCM.', en: 'One UI 6 EROFS DTB fixes (conflicting product node removal), async TZDEV deploy & VINTF FCM compliance.' } },
@@ -403,10 +405,10 @@ window.SOVR_WIKI = [
     codename: 'beyondxlte',
     headerCodename: 'beyond0/1/2lte',
     models: 'SM-G970F / SM-G973F / SM-G975F',
-    statusType: 'wip',
+    statusType: 'stable',
     statusBadge: {
-      es: 'v3.3 · Muy pronto',
-      en: 'v3.3 · Very soon'
+      es: 'v3.3 Estable',
+      en: 'v3.3 Stable'
     },
     upstreamBase: {
       es: 'Samsung OSRC (4.14.113) → OpenELA 4.14.357 + ELTS',
@@ -414,8 +416,8 @@ window.SOVR_WIKI = [
     },
     toolchain: 'Clang 23.1.5 (LLVM 23) + LLD + ThinLTO',
     kernelBase: 'Linux 4.14.357-openela',
-    repoUrl: null,
-    releasesUrl: null,
+    repoUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series',
+    releasesUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series/releases',
     excludedNote: {
       es: 'Nota: Galaxy S10 5G (beyondx / SM-G977B) queda excluido de este árbol al usar módem externo Exynos 5100, carga 25 W USB-PD PPS, pantalla 6.7" y sensores 3D ToF que requieren un kernel separado.',
       en: 'Note: Galaxy S10 5G (beyondx / SM-G977B) is excluded from this tree as its external Exynos 5100 modem, 25 W USB-PD PPS charging, 6.7" panel, and 3D ToF sensors require a separate kernel.'
@@ -630,7 +632,8 @@ window.SOVR_WIKI = [
       }
     ],
     commitTimeline: [
-      { sha: '1c4e606', date: '2026-11-20', tag: 'v3.3', text: { es: 'Banner e instalador v3.3, CVEs 2022–2025, Madera 2-3ms, UAC2 DSD, TEO default, copy_page y TRIM_UNUSED_KSYMS.', en: 'v3.3 installer & banner, 2022–2025 CVEs, Madera 2-3ms, UAC2 DSD, default TEO, copy_page & TRIM_UNUSED_KSYMS.' } },
+      { sha: '53655c6', date: '2026-11-29', tag: 'v3.3', text: { es: 'Publicación oficial de SOVR Kernel v3.3 en GitHub (fusión de sovr-oneui6 en main y releases ZIP).', en: 'Official public GitHub launch of SOVR Kernel v3.3 (merged sovr-oneui6 into main with ZIP releases).' } },
+      { sha: '1c4e606', date: '2026-11-20', tag: 'v3.3-rc', text: { es: 'Banner e instalador v3.3, CVEs 2022–2025, Madera 2-3ms, UAC2 DSD, TEO default, copy_page y TRIM_UNUSED_KSYMS.', en: 'v3.3 installer & banner, 2022–2025 CVEs, Madera 2-3ms, UAC2 DSD, default TEO, copy_page & TRIM_UNUSED_KSYMS.' } },
       { sha: '32f5d7f', date: '2026-11-15', tag: 'hardening', text: { es: 'ThinLTO + ld.lld, ZSTD 6.6, ZRAM_ENTROPY, PSI, SHUFFLE_PAGE_ALLOCATOR, init_on_alloc y kstack randomization.', en: 'ThinLTO + ld.lld, Linux 6.6 ZSTD, ZRAM_ENTROPY, PSI, SHUFFLE_PAGE_ALLOCATOR, init_on_alloc & kstack randomization.' } },
       { sha: '6865423', date: '2026-11-10', tag: 'sleep', text: { es: 'Resueltos resets de watchdog Little Cluster, deadlock dwc3 USB, guardas pd-fsys0a y resync exynos-acme.', en: 'Fixed Little Cluster watchdog resets, dwc3 suspend deadlock, pd-fsys0a guards & exynos-acme resume.' } },
       { sha: 'a00fff2', date: '2026-11-07', tag: 'v3.2', text: { es: 'WebUI SOVR Control en KernelSU, pool Mali 128 MB (sin MALI_2MB_ALLOC) y fix freezer PF_NOFREEZE.', en: 'KernelSU SOVR Control WebUI, 128 MB Mali texture pool (no MALI_2MB_ALLOC) & PF_NOFREEZE freezer fix.' } },
@@ -864,6 +867,340 @@ window.SOVR_WIKI = [
             label: { es: 'NFC, eSE & MST', en: 'NFC, eSE & MST' },
             part: 'SEC-NFC + eSE P3 LSI + MST TEEGRIS',
             note: { es: 'Pagos sin contacto y elemento seguro hardware', en: 'Contactless payments & hardware secure element' }
+          }
+        ]
+      }
+    ]
+  },
+
+  {
+    id: 'tab3',
+    name: 'Samsung Galaxy Tab 3 10.1',
+    codename: 'santos10wifi',
+    models: 'GT-P5210 (Wi-Fi)',
+    statusType: 'stable',
+    statusBadge: {
+      es: 'v4.3 Estable',
+      en: 'v4.3 Stable'
+    },
+    upstreamBase: {
+      es: 'Samsung OSRC 3.4.34 → Linux 3.4.113 + 40+ backports CVE',
+      en: 'Samsung OSRC 3.4.34 → Linux 3.4.113 + 40+ CVE backports'
+    },
+    toolchain: 'GCC 5.5.0 (-march=atom -mtune=atom -fstack-protector-strong)',
+    kernelBase: 'Linux 3.4.113-sovr',
+    repoUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-santos10wifi',
+    releasesUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-santos10wifi/releases',
+    excludedNote: {
+      es: 'ROM SOVR: En paralelo al kernel público v4.3, la primera ROM SOVR para santos10wifi se encuentra en desarrollo privado en fase experimental.',
+      en: 'SOVR ROM: Alongside the public v4.3 kernel, the first SOVR ROM for santos10wifi is in private experimental development.'
+    },
+    summary: {
+      es: 'Rescate integral sobre silicio Intel Atom Z2560 (Clover Trail+ x86). Rebasado de Linux 3.4.34 hasta 3.4.113 con GCC 5.5.0, más de 40 CVEs cerrados, SELinux Enforcing v30 nativo en TouchWiz 4.4.2, CM11 y LineageOS 14.1, motor de audio Wolfson WM1811 y módulos KVM.',
+      en: 'Full low-level revival on Intel Atom Z2560 (Clover Trail+ x86) silicon. Rebased from Linux 3.4.34 up to 3.4.113 with GCC 5.5.0, 40+ closed CVEs, strict SELinux Enforcing v30 across TouchWiz 4.4.2, CM11, and LineageOS 14.1, custom Wolfson WM1811 sound engine, and KVM modules.'
+    },
+    gallery: {
+      defaultModel: 'tab3',
+      models: [
+        {
+          key: 'tab3',
+          label: 'Galaxy Tab 3 10.1',
+          codename: 'santos10wifi',
+          modelCode: 'GT-P5210',
+          angles: 3,
+          landscape: true,
+          colors: [
+            { id: 'white', name: 'White', hex: '#f2f3f5' }
+          ]
+        }
+      ]
+    },
+    kernelSections: [
+      {
+        id: 'base',
+        num: '01',
+        title: { es: 'Rebase Linux 3.4.34 → 3.4.113 y GCC 5.5.0', en: 'Linux 3.4.34 → 3.4.113 Rebase & GCC 5.5.0' },
+        lead: {
+          es: 'Salto completo al último mantenimiento de la rama 3.4 con compilación optimizada para Atom Saltwell.',
+          en: 'Full rebase to the end of the 3.4 branch with Atom Saltwell compiler tuning.'
+        },
+        items: [
+          {
+            label: { es: 'Rebase OSRC → 3.4.113', en: 'OSRC → 3.4.113 Rebase' },
+            text: {
+              es: 'Fusión completa desde Samsung 3.4.34 hasta Linux 3.4.113 (55cfcd5), manteniendo drivers Clover Trail+ (sec_getlog/board-santos10-i2c con KALLSYMS_ALL, intel_soc_pmu con FRAME_POINTER y drop de T_FINISHED BUG_ON en jbd2 para ext4 Samsung).',
+              en: 'Full upstream merge from Samsung 3.4.34 to Linux 3.4.113 (55cfcd5), keeping Clover Trail+ drivers intact (sec_getlog/board-santos10-i2c with KALLSYMS_ALL, intel_soc_pmu with FRAME_POINTER, and Samsung ext4 jbd2 T_FINISHED fix).'
+            }
+          },
+          {
+            label: { es: 'GCC 5.5.0 Saltwell & Debloat', en: 'GCC 5.5.0 Saltwell & Debloat' },
+            text: {
+              es: 'Compilación con GCC 5.5.0 (-m32 -march=atom -mtune=atom -O2 -fomit-frame-pointer -std=gnu89, -mfpmath=387 -mno-sse en boot), /proc/config.gz (IKCONFIG_PROC) activo y purga de SEC_DEBUG, ISDN, TIMER_STATS y SYSCTL_SYSCALL.',
+              en: 'Built with GCC 5.5.0 (-m32 -march=atom -mtune=atom -O2 -fomit-frame-pointer -std=gnu89, -mfpmath=387 -mno-sse boot flags), active /proc/config.gz (IKCONFIG_PROC), and purged SEC_DEBUG, ISDN, TIMER_STATS, and SYSCTL_SYSCALL bloat.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'security',
+        num: '02',
+        title: { es: 'Seguridad, Hardening y 40+ Parches CVE', en: 'Security, Hardening & 40+ CVEs' },
+        lead: {
+          es: 'Mitigaciones modernas y cierre masivo de vulnerabilidades portadas a Linux 3.4 x86.',
+          en: 'Modern mitigations and broad vulnerability backports to Linux 3.4 x86.'
+        },
+        items: [
+          {
+            label: { es: 'Hardening Kernel', en: 'Kernel Hardening' },
+            text: {
+              es: '-fstack-protector-strong, NX hardware PAE (HIGHMEM64G + X86_PAE), DEBUG_RODATA / DEBUG_SET_MODULE_RONX, DEBUG_STRICT_USER_COPY_CHECKS, ASLR mmap de 16 bits, Stack Clash guard, SECCOMP_FILTER + TSYNC, getrandom(2) (syscall #355), kptr_restrict=2, dmesg_restrict=1 y perf_event_paranoid=3.',
+              en: '-fstack-protector-strong, hardware PAE NX (HIGHMEM64G + X86_PAE), DEBUG_RODATA / DEBUG_SET_MODULE_RONX, DEBUG_STRICT_USER_COPY_CHECKS, 16-bit mmap ASLR, Stack Clash guard, SECCOMP_FILTER + TSYNC, getrandom(2) (#355), kptr_restrict=2, dmesg_restrict=1 & perf_event_paranoid=3.'
+            }
+          },
+          {
+            label: { es: 'CVEs Android & Privilegios', en: 'Privilege & Android CVEs' },
+            text: {
+              es: 'Bad Binder (CVE-2019-2215), Dirty COW (CVE-2016-5195), WrongZone (CVE-2018-9568), mremap TLB race (CVE-2018-18281), mq_notify UAF (CVE-2017-11176), timerfd (CVE-2017-10661), futex_requeue (CVE-2018-6927), add_key/reqkey (CVE-2017-7472/17807), crypto/hmac, x_tables, fsnotify, ashmem_mutex, fork->exe_file y oom_score_adj 0400.',
+              en: 'Bad Binder (CVE-2019-2215), Dirty COW (CVE-2016-5195), WrongZone (CVE-2018-9568), mremap TLB race (CVE-2018-18281), mq_notify UAF (CVE-2017-11176), timerfd (CVE-2017-10661), futex_requeue (CVE-2018-6927), add_key/reqkey (CVE-2017-7472/17807), crypto/hmac, x_tables, fsnotify, ashmem_mutex, fork->exe_file & 0400 oom_score_adj.'
+            }
+          },
+          {
+            label: { es: 'CVEs Red & Bluetooth', en: 'Network & BT CVEs' },
+            text: {
+              es: 'BlueBorne (CVE-2017-1000251) + L2CAP/BNEP/RFCOMM, TCP SACK Panic/Slowness/MSS (CVE-2019-11477/78/79), SegmentSmack/FragmentSmack (CVE-2018-5390/91), Challenge ACK (CVE-2016-5696), AF_PACKET (CVE-2017-7308/15649/1000111 y CVE-2020-14386), xfrm_user (CVE-2017-7184/16939), UDP UFO y leak de framebuffer (CVE-2016-8405).',
+              en: 'BlueBorne (CVE-2017-1000251) + L2CAP/BNEP/RFCOMM, TCP SACK Panic/Slowness/MSS (CVE-2019-11477/78/79), SegmentSmack/FragmentSmack (CVE-2018-5390/91), Challenge ACK (CVE-2016-5696), AF_PACKET (CVE-2017-7308/15649/1000111 & CVE-2020-14386), xfrm_user (CVE-2017-7184/16939), UDP UFO & framebuffer info leak (CVE-2016-8405).'
+            }
+          }
+        ]
+      },
+      {
+        id: 'nougat',
+        num: '03',
+        title: { es: 'Stack Android 7.1.2 Nougat y SELinux Enforcing', en: 'Android 7.1.2 Nougat Stack & SELinux' },
+        lead: {
+          es: 'Soporte completo en rama sovr-3.4-n para arrancar Android 7.1.2 en Enforcing estricto.',
+          en: 'Full sovr-3.4-n subsystem stack to boot Android 7.1.2 in strict SELinux Enforcing.'
+        },
+        items: [
+          {
+            label: { es: 'SELinux v30 & Netd', en: 'SELinux v30 & Netd' },
+            text: {
+              es: 'Política SELinux v30 (AVTAB_XPERMS + hooks Binder), enrutado UID (FRA_UID_START/END), fwmark_reflect, tcp_fwmark_accept, SOCK_DESTROY, IPv4/v6 rpfilter, NFLOG/NFQUEUE/TPROXY, túneles IPv6 IPsec, xt_IDLETIMER, dummy0 y setns() de namespaces mount.',
+              en: 'SELinux Policy v30 (AVTAB_XPERMS + Binder hooks), UID routing (FRA_UID_START/END), fwmark_reflect, tcp_fwmark_accept, SOCK_DESTROY, IPv4/v6 rpfilter, NFLOG/NFQUEUE/TPROXY, IPv6 IPsec, xt_IDLETIMER, dummy0, and mount-namespace setns() backport.'
+            }
+          },
+          {
+            label: { es: 'Runtime Nougat x86', en: 'Nougat x86 Runtime' },
+            text: {
+              es: 'sdcardfs + configfs de Nougat, UID_CPUTIME, LMK rbtree, PM_AUTOSLEEP, emulación de opcodes SSSE3/SSE4.1, fixes sync.c y DRM TTM HIGHMEM, controladores compilados monolíticamente (# CONFIG_MODULES is not set) y fade PWM cuadrático 200 Hz en LEDs táctiles.',
+              en: 'Nougat sdcardfs + configfs, UID_CPUTIME, LMK rbtree, PM_AUTOSLEEP, SSSE3/SSE4.1 opcode emulation, sync.c & DRM TTM HIGHMEM fixes, monolithic built-in drivers (# CONFIG_MODULES is not set), and 200 Hz quadratic-gamma touchkey LED PWM fade.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'perf',
+        num: '04',
+        title: { es: 'Atom Z2560, GPU SGX544MP2, Memoria y E/S', en: 'Atom Z2560, SGX544MP2 GPU, Memory & I/O' },
+        lead: {
+          es: 'Exprimir 1 GB de RAM con LZ4 ZRAM, KSM con timers diferidos y GPU PowerVR con burst.',
+          en: 'Stretching 1 GB RAM with LZ4 ZRAM, deferrable KSM, and PowerVR burst clocks.'
+        },
+        items: [
+          {
+            label: { es: 'CPU, GPU & Carga USB', en: 'CPU, GPU & USB Charge' },
+            text: {
+              es: 'Gobernador interactive con touchboost a 1.33 GHz (800–1600 MHz), PowerVR SGX544MP2 GPU_BURST (400/533 MHz), RCU_FAST_NO_HZ, workqueues energéticas, carga rápida USB y soporte CDP en MAX77693 y ajuste wakelock RX en bcmdhd.',
+              en: 'Interactive governor with 1.33 GHz touchboost (800–1600 MHz), PowerVR SGX544MP2 GPU_BURST (400/533 MHz), RCU_FAST_NO_HZ, power-efficient workqueues, MAX77693 USB fast-charge + CDP, and bcmdhd RX wakelock tuning.'
+            }
+          },
+          {
+            label: { es: 'LZ4 ZRAM, KSM & FS', en: 'LZ4 ZRAM, KSM & FS' },
+            text: {
+              es: 'LZ4 ZRAM mainline (Linux 3.11) multi-stream, KSM con deferred_timer=1 (256 pág / 250 ms sin despertar CPUs en C6/S0i3), planificador ROW por defecto (MMC_CLKGATE), backport F2FS (+ fixes NULL tree/fiemap), NTFS R/W, CIFS y DriveDroid CD-ROM.',
+              en: 'Mainline LZ4 ZRAM (Linux 3.11) multi-stream, KSM with backported deferred_timer=1 (256 pages / 250 ms without waking C6/S0i3 idle), default ROW I/O (MMC_CLKGATE), F2FS backport (+ NULL tree/fiemap fixes), RW NTFS, CIFS & DriveDroid CD-ROM.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'audio-net',
+        num: '05',
+        title: { es: 'Motor Wolfson WM1811, Red fq_codel y KVM', en: 'Wolfson WM1811 Audio, fq_codel & KVM' },
+        lead: {
+          es: 'Control analógico/digital directo sobre el DAC Wolfson, red sin bufferbloat y módulos KVM x86.',
+          en: 'Direct analog/digital control over the Wolfson DAC, low-latency net, and x86 KVM modules.'
+        },
+        items: [
+          {
+            label: { es: 'SOVR Sound (WM1811)', en: 'SOVR Sound (WM1811)' },
+            text: {
+              es: '15+ controles en /sys/kernel/sovr_sound/: dac_osr128/adc_osr128, dac_direct, fll_tuning, dac_drc_disable, noise_gate_disable, headphone_gain_db (0–6 dB), ecualizador HW de 5 bandas, stereo_3d, speaker_boost, mono_downmix, adc_hpf_enable, drc_mode y hp_balance.',
+              en: '15+ sysfs controls in /sys/kernel/sovr_sound/: dac_osr128/adc_osr128, dac_direct, fll_tuning, dac_drc_disable, noise_gate_disable, headphone_gain_db (0–6 dB), 5-band HW EQ, stereo_3d, speaker_boost, mono_downmix, adc_hpf_enable, drc_mode & hp_balance.'
+            }
+          },
+          {
+            label: { es: 'Red & Módulos KVM', en: 'Network & KVM Modules' },
+            text: {
+              es: 'Backport de sch_fq_codel (predeterminado) + TCP Westwood + defaults endurecidos (rp_filter=1, syncookies, rfc1337), cripto x86 acelerada (AES_586, SHA256, SERPENT_SSE2, TWOFISH_586, SALSA20_586) y módulos kvm.ko / kvm-intel.ko en los ZIPs sovr-3.4-kk.',
+              en: 'Backported sch_fq_codel (default) + TCP Westwood + hardened sysctls (rp_filter=1, syncookies, rfc1337), x86-accelerated crypto (AES_586, SHA256, SERPENT_SSE2, TWOFISH_586, SALSA20_586), and kvm.ko / kvm-intel.ko modules in sovr-3.4-kk ZIPs.'
+            }
+          }
+        ]
+      },
+      {
+        id: 'roms',
+        num: '06',
+        title: { es: 'Matriz de ROMs y ROM SOVR Privada', en: 'Supported ROM Matrix & Private SOVR ROM' },
+        lead: {
+          es: 'Tres ecosistemas validados en hardware real junto al arranque experimental de la primera ROM SOVR.',
+          en: 'Three ecosystems verified on real hardware alongside the first experimental SOVR ROM.'
+        },
+        items: [
+          {
+            label: { es: 'TW 4.4.2 & CM11 4.4.4', en: 'TW 4.4.2 & CM11 4.4.4' },
+            text: {
+              es: 'Rama sovr-3.4-kk: TouchWiz 4.4.2 (P5210XXUBPF1) verificado en hardware en SELinux Enforcing, arranque en frío de 24 s y SuperSU v2.82 SR5; CM11 / LOS 11 verificado con los 9 módulos .ko y sdcardfs.',
+              en: 'Branch sovr-3.4-kk: TouchWiz 4.4.2 (P5210XXUBPF1) hardware-verified in SELinux Enforcing, 24 s cold boot & SuperSU v2.82 SR5; CM11 / LOS 11 boot-verified with all 9 .ko modules and sdcardfs.'
+            }
+          },
+          {
+            label: { es: 'LineageOS 14.1 (7.1.2)', en: 'LineageOS 14.1 (7.1.2)' },
+            text: {
+              es: 'Rama sovr-3.4-n: verificado en hardware con arranque en frío SELinux Enforcing v30, cero errores en Netd, drivers integrados y root addonsu-14.1-x86.',
+              en: 'Branch sovr-3.4-n: hardware-verified cold-boot SELinux Enforcing v30, zero Netd errors, built-in monolithic drivers & addonsu-14.1-x86 root.'
+            }
+          },
+          {
+            label: { es: 'ROM SOVR (Privada)', en: 'SOVR ROM (Private)' },
+            text: {
+              es: 'Primera ROM SOVR propia iniciada sobre santos10wifi. Permanece en desarrollo privado en fase experimental mientras evalúo arquitectura y base.',
+              en: 'First custom SOVR ROM started for santos10wifi. Currently kept in private experimental development while evaluating architecture and base.'
+            }
+          }
+        ]
+      }
+    ],
+    commitTimeline: [
+      { sha: '7067224', date: '2026-12-06', tag: 'sovr-3.4-n', text: { es: 'Fade PWM cuadrático a 200 Hz mediante hrtimer para LEDs de teclas táctiles.', en: '200 Hz hrtimer quadratic-gamma PWM fade for capacitive touchkey LEDs.' } },
+      { sha: '5b511c9', date: '2026-12-05', tag: 'audio', text: { es: 'SOVR Sound 2.0 sobre Wolfson WM1811: drc_mode, hp_balance y lectura status.', en: 'SOVR Sound 2.0 on Wolfson WM1811: drc_mode, hp_balance & live status sysfs.' } },
+      { sha: '1d56365', date: '2026-12-04', tag: 'vfs', text: { es: 'Backport completo de setns() para namespaces mount y mejoras de permisos /proc.', en: 'Backported full mount-namespace setns() support and /proc permission checks.' } },
+      { sha: '5f17d81', date: '2026-11-29', tag: 'v4.3', text: { es: 'Lanzamiento público v4.3: TouchWiz 4.4.2, CM11 4.4.4 y LineageOS 14.1 Enforcing + ZIPs TWRP y KVM.', en: 'Public v4.3 launch: TouchWiz 4.4.2, CM11 4.4.4 & LineageOS 14.1 Enforcing + TWRP ZIPs & KVM.' } },
+      { sha: '12789ad', date: '2026-11-28', tag: 'security', text: { es: 'Cierre de 40+ CVEs (Bad Binder, Dirty COW, BlueBorne, SACK Panic, AF_PACKET) + GCC 5.5.0 SSP-Strong.', en: 'Closed 40+ CVEs (Bad Binder, Dirty COW, BlueBorne, SACK Panic, AF_PACKET) + GCC 5.5.0 SSP-Strong.' } },
+      { sha: 'fe73ae9', date: '2026-11-27', tag: 'sound', text: { es: 'Motor de audio SOVR Wolfson WM1811 (OSR 128x, DAC Direct, FLL, EQ 5 bandas y ganancia HP).', en: 'SOVR Wolfson WM1811 audiophile sound engine (128x OSR, DAC Direct, FLL, 5-band EQ & HP gain).' } },
+      { sha: '8184530', date: '2026-11-27', tag: 'net/mm', text: { es: 'Backports fq_codel, F2FS, LZ4 ZRAM, planificador ROW, GPU_BURST y KSM deferred_timer.', en: 'Backported fq_codel, F2FS, LZ4 ZRAM, ROW I/O, GPU_BURST & deferred_timer KSM.' } },
+      { sha: '55cfcd5', date: '2026-11-26', tag: 'rebase', text: { es: 'Rebase completo desde Samsung OSRC 3.4.34 hasta Linux 3.4.113 upstream.', en: 'Full rebase from Samsung OSRC 3.4.34 up to upstream Linux 3.4.113.' } }
+    ],
+    hardwareGroups: [
+      {
+        category: 'soc',
+        title: { es: 'SoC & Memoria', en: 'SoC & Memory' },
+        rows: [
+          {
+            label: { es: 'SoC / CPU', en: 'SoC / CPU' },
+            part: 'Intel Atom Z2560 (Clover Trail+ · 32 nm)',
+            note: { es: 'Dual-Core Saltwell 4 hilos x86 @ 1.60 GHz (PAE + NX)', en: 'Dual-Core Saltwell 4-thread x86 @ 1.60 GHz (PAE + NX)' }
+          },
+          {
+            label: { es: 'GPU', en: 'GPU' },
+            part: 'Imagination PowerVR SGX544MP2',
+            note: { es: '2 núcleos @ 400 MHz (533 MHz GPU_BURST en SOVR)', en: '2 cores @ 400 MHz (533 MHz GPU_BURST in SOVR)' }
+          },
+          {
+            label: { es: 'RAM & Flash', en: 'RAM & Flash' },
+            part: '1 GB LPDDR2 · 16 / 32 GB eMMC',
+            note: { es: 'Ranura microSD dedicada (hasta 64 GB)', en: 'Dedicated microSD slot' }
+          }
+        ]
+      },
+      {
+        category: 'display',
+        title: { es: 'Pantalla & Táctil', en: 'Display & Touch' },
+        rows: [
+          {
+            label: { es: 'Panel TFT (Multilote)', en: 'TFT Panel (Multi-source)' },
+            part: '10.1" WXGA 1280×800 · SDC / BOE / AUO',
+            note: { es: 'Puente MIPI-LVDS Toshiba TC358764 + mDNIe CMC624 + LP8553', en: 'Toshiba TC358764 MIPI-LVDS + CMC624 mDNIe + LP8553 backlight' }
+          },
+          {
+            label: { es: 'Touch IC & Teclas', en: 'Touch IC & Keys' },
+            part: 'Atmel maXTouch mXT1188S',
+            note: { es: 'Digitalizador I2C + botones capacitivos con PWM 200 Hz', en: 'I2C touchscreen + capacitive keys with 200 Hz PWM fade' }
+          }
+        ]
+      },
+      {
+        category: 'power',
+        title: { es: 'Energía, Carga & MHL', en: 'Power, Charging & MHL' },
+        rows: [
+          {
+            label: { es: 'PMIC & Fuel Gauge', en: 'PMIC & Fuel Gauge' },
+            part: 'Intel MSIC + Maxim MAX17050',
+            note: { es: 'PMIC Clover Trail+ (+ reg. MAX8893/NCP6914) y Coulomb counter', en: 'Clover Trail+ PMIC (+ MAX8893/NCP6914) & Coulomb fuel gauge' }
+          },
+          {
+            label: { es: 'IF-PMIC & MHL', en: 'IF-PMIC & MHL' },
+            part: 'Maxim MAX77693 + Silicon Image SiI8246 / SiI9234',
+            note: { es: 'Cargador, MUIC, OTG y salida HDMI MHL por Micro-USB 2.0', en: 'Charger, MUIC, USB OTG & MHL HDMI output via Micro-USB 2.0' }
+          },
+          {
+            label: { es: 'Batería', en: 'Battery' },
+            part: '6800 mAh Li-Ion (ELENTEC)',
+            note: { es: 'Carga rápida USB y soporte CDP activados en SOVR', en: 'USB fast-charge & CDP charging enabled in SOVR' }
+          }
+        ]
+      },
+      {
+        category: 'audio',
+        title: { es: 'Audio & Háptica', en: 'Audio & Haptics' },
+        rows: [
+          {
+            label: { es: 'Códec Audio', en: 'Audio Codec' },
+            part: 'Wolfson Microelectronics WM1811 (wm8994)',
+            note: { es: 'DAC/Amp Hi-Fi controlado por /sys/kernel/sovr_sound/ y jack 3.5 mm', en: 'DAC/Amp tuned via /sys/kernel/sovr_sound/ + 3.5 mm jack & stereo speakers' }
+          },
+          {
+            label: { es: 'Vibrador', en: 'Vibrator' },
+            part: 'Motor háptico vía MAX77693',
+            note: { es: 'Controlado desde board-santos10-vibrator', en: 'Driven via MAX77693 haptic rail' }
+          }
+        ]
+      },
+      {
+        category: 'sensors',
+        title: { es: 'Sensores & IR', en: 'Sensors & IR' },
+        rows: [
+          {
+            label: { es: 'Acelerómetro & Brújula', en: 'Accel & Compass' },
+            part: 'STMicroelectronics K2DH + Yamaha YAS532',
+            note: { es: 'Acelerómetro I2C 3 ejes y magnetómetro YAS_ORI', en: '3-axis I2C accelerometer & YAS_ORI magnetometer' }
+          },
+          {
+            label: { es: 'Luz, IR Blaster & Hall', en: 'Light, IR Blaster & Hall' },
+            part: 'ROHM BH1730FVC + ABOV MC96 + Sensor Hall',
+            note: { es: 'Luz ambiental I2C, emisor infrarrojo TV/Peel y funda magnética', en: 'I2C ambient light, IR remote blaster & Book Cover Hall sensor' }
+          }
+        ]
+      },
+      {
+        category: 'camera',
+        title: { es: 'Cámaras (Intel AtomISP)', en: 'Cameras (Intel AtomISP)' },
+        rows: [
+          {
+            label: { es: 'Trasera & Frontal', en: 'Rear & Front' },
+            part: 'Samsung S5K5CCGX (3.15 MP) + Dongbu DB8131M (1.3 MP)',
+            note: { es: 'ISP Intel AtomISP CSS 1.5 · Foco fijo, sin flash LED', en: 'Intel AtomISP CSS 1.5 ISP · Fixed focus, no rear LED flash' }
+          }
+        ]
+      },
+      {
+        category: 'connectivity',
+        title: { es: 'Conectividad', en: 'Connectivity' },
+        rows: [
+          {
+            label: { es: 'Wi-Fi / BT / GNSS', en: 'Wi-Fi / BT / GNSS' },
+            part: 'Broadcom BCM4334 + Receptor GPS/GLONASS',
+            note: { es: 'Wi-Fi 4 802.11n dual-band, BT 4.0 LE y GNSS (solo Wi-Fi)', en: 'Dual-band Wi-Fi 4 802.11n, BT 4.0 LE & GNSS (Wi-Fi only)' }
           }
         ]
       }

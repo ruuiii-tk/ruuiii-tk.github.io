@@ -86,9 +86,9 @@
         <div class="vision-grid">
           <article class="vision-card">
             <span class="vision-label" data-i18n="vision.nowLabel">Today // Active builds</span>
-            <h3 data-i18n="vision.nowTitle">SOVR Kernel v4.2 on A50 and upcoming releases</h3>
+            <h3 data-i18n="vision.nowTitle">Three public SOVR kernels (A50, S10, Tab 3) and first ROM experiments</h3>
             <p data-i18n="vision.nowDesc">
-              The current flagship branch is Samsung Galaxy A50 (v4.2 stable built on Mint Kernel + OpenELA 4.14.357, compiled with Clang 23.1.5 + ThinLTO). Alongside it are the Galaxy S10 series (v3.3 on Samsung OSRC + Clang 23.1.5) and Galaxy Tab A8 (v1.1 on OSRC 4.14.199).
+              Three kernel trees are now publicly released: Galaxy A50 (v4.3 on OpenELA 4.14.357 + Clang 23.1.5), Galaxy S10 Series (v3.3), and Galaxy Tab 3 10.1 (v4.3 on Linux 3.4.113 x86). Alongside them, Galaxy Tab A8 (v1.1) and the first experimental SOVR ROM for Tab 3 are under active private work.
             </p>
           </article>
 
@@ -122,7 +122,7 @@
                 </div>
                 <span class="status-badge status-stable" data-release-badge="a50">
                   <span class="status-dot" aria-hidden="true"></span>
-                  <span data-i18n="dev.a50.badge">v4.2 Stable</span>
+                  <span data-i18n="dev.a50.badge">v4.3 Stable</span>
                 </span>
               </div>
 
@@ -141,7 +141,7 @@
                 </li>
                 <li>
                   <span class="spec-k" data-i18n="dev.specStatus">Status</span>
-                  <span class="spec-v" data-i18n="dev.a50.state">Mint base · v4.2 live</span>
+                  <span class="spec-v" data-i18n="dev.a50.state">Mint base · v4.3 live</span>
                 </li>
               </ul>
             </div>
@@ -161,9 +161,9 @@
                   <h3 class="device-name">Samsung Galaxy S10 Series</h3>
                   <span class="device-code">beyondxlte</span>
                 </div>
-                <span class="status-badge status-wip" data-release-badge="s10">
+                <span class="status-badge status-stable" data-release-badge="s10">
                   <span class="status-dot" aria-hidden="true"></span>
-                  <span data-i18n="dev.s10.badge">v3.3 · Very soon</span>
+                  <span data-i18n="dev.s10.badge">v3.3 Stable</span>
                 </span>
               </div>
 
@@ -182,14 +182,15 @@
                 </li>
                 <li>
                   <span class="spec-k" data-i18n="dev.specStatus">Status</span>
-                  <span class="spec-v" data-i18n="dev.s10.state">Samsung OSRC base · Releasing soon</span>
+                  <span class="spec-v" data-i18n="dev.s10.state">Samsung OSRC base · v3.3 live</span>
                 </li>
               </ul>
             </div>
 
             <div class="device-actions" data-release-actions="s10">
               <a href="/sovr/wiki/#s10" class="btn-sm btn-primary" data-spa-link data-i18n="dev.btnWiki">Open Wiki →</a>
-              <span class="btn-disabled" data-i18n="dev.s10.btnSoon">Releasing very soon</span>
+              <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost" data-i18n="dev.a50.btnRepo">Source &amp; Docs ↗</a>
+              <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series/releases" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost" data-release-link="s10" data-i18n="dev.a50.btnReleases">ZIP Releases ↗</a>
             </div>
           </article>
 
@@ -239,11 +240,11 @@
               <div class="device-card-head">
                 <div>
                   <h3 class="device-name">Samsung Galaxy Tab 3 10.1</h3>
-                  <span class="device-code">santos10wifi</span>
+                  <span class="device-code">santos10wifi // GT-P5210</span>
                 </div>
-                <span class="status-badge status-muted">
+                <span class="status-badge status-stable" data-release-badge="tab3">
                   <span class="status-dot" aria-hidden="true"></span>
-                  <span data-i18n="dev.tab3.badge">Legacy PoC</span>
+                  <span data-i18n="dev.tab3.badge">v4.3 Stable</span>
                 </span>
               </div>
 
@@ -254,21 +255,23 @@
                 </li>
                 <li>
                   <span class="spec-k" data-i18n="dev.specKernel">Kernel</span>
-                  <span class="spec-v">Linux 3.4.x-sovr</span>
+                  <span class="spec-v">Linux 3.4.113-sovr · GCC 5.5.0</span>
                 </li>
                 <li>
                   <span class="spec-k" data-i18n="dev.specSupport">Support</span>
-                  <span class="spec-v" data-i18n="dev.tab3.support">x86 silicon revival</span>
+                  <span class="spec-v" data-i18n="dev.tab3.support">TW 4.4.2 · CM11 · LOS 14.1</span>
                 </li>
                 <li>
                   <span class="spec-k" data-i18n="dev.specStatus">Status</span>
-                  <span class="spec-v" data-i18n="dev.tab3.state">Private proof of concept</span>
+                  <span class="spec-v" data-i18n="dev.tab3.state">OSRC 3.4.113 · v4.3 live (+ private ROM)</span>
                 </li>
               </ul>
             </div>
 
-            <div class="device-actions">
-              <span class="btn-disabled" data-i18n="dev.tab3.btnSoon">Internal PoC</span>
+            <div class="device-actions" data-release-actions="tab3">
+              <a href="/sovr/wiki/#tab3" class="btn-sm btn-primary" data-spa-link data-i18n="dev.btnWiki">Open Wiki →</a>
+              <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-santos10wifi" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost" data-i18n="dev.a50.btnRepo">Source &amp; Docs ↗</a>
+              <a href="https://github.com/SOVR-Technologies/SOVR-Kernel-santos10wifi/releases" target="_blank" rel="noopener noreferrer" class="btn-sm btn-ghost" data-release-link="tab3" data-i18n="dev.a50.btnReleases">ZIP Releases ↗</a>
             </div>
           </article>
         </div>

@@ -35,17 +35,19 @@
       'sovr.kicker': '02 // Proyecto principal',
       'sovr.title': 'Proyecto SOVR',
       'sovr.sub': 'Soberanía sobre silicio móvil // Kernels & Sistemas limpios',
-      'sovr.badgeMain': 'A50 v4.2',
-      'sovr.desc': 'SOVR es una iniciativa orientada a extender la vida útil y devolver el control sobre hardware móvil mediante kernels optimizados y sistemas limpios. Actualmente el Galaxy A50 cuenta con la versión estable v4.2 (Clang 23.1.5), el Galaxy S10 se encuentra en v3.3 con lanzamiento inminente y la Galaxy Tab A8 sigue en desarrollo activo (v1.1).',
-      'sovr.devA50Status': 'v4.2 Estable',
+      'sovr.badgeMain': 'A50 v4.3 · S10 v3.3 · Tab 3 v4.3',
+      'sovr.desc': 'SOVR es una iniciativa orientada a extender la vida útil y devolver el control sobre hardware móvil mediante kernels optimizados y sistemas limpios. Ya hay tres kernels públicos publicados: Galaxy A50 (v4.3), Galaxy S10 (v3.3) y Galaxy Tab 3 10.1 (v4.3 en Linux 3.4.113 x86, además de su primera ROM SOVR en desarrollo privado), mientras la Galaxy Tab A8 avanza en desarrollo (v1.1).',
+      'sovr.devA50Status': 'v4.3 Estable',
       'sovr.devA50Meta': 'Exynos 9610 · Clang 23.1.5 · OpenELA 4.14.357',
-      'sovr.devS10Status': 'v3.3 · Muy pronto',
-      'sovr.devS10Meta': 'Exynos 9820 · Clang 23.1.5 · Lanzamiento inminente',
+      'sovr.devS10Status': 'v3.3 Estable',
+      'sovr.devS10Meta': 'Exynos 9820 · Clang 23.1.5 · OpenELA 4.14.357',
+      'sovr.devTab3Status': 'v4.3 Estable',
+      'sovr.devTab3Meta': 'Intel Atom Z2560 · Linux 3.4.113 · GCC 5.5.0',
       'sovr.devTabA8Status': 'En desarrollo',
       'sovr.devTabA8Meta': 'Unisoc T618 · v1.1 (Clang 11.0.1)',
       'sovr.btnExplore': 'Saber más →',
       'sovr.btnRepo': 'Repo SOVR A50 ↗',
-      'sovr.testerHint': '¿Tienes un A50, S10/S10+ o Tab A8? Busco beta testers para validar AOSP y distintas versiones de One UI.',
+      'sovr.testerHint': '¿Tienes un A50, S10/S10+, Tab 3 10.1 o Tab A8? Busco beta testers para validar AOSP y distintas versiones de One UI.',
 
       // Devlog Home
       'devlog.kicker': '03 // Cuaderno de campo',
@@ -76,8 +78,8 @@
       'vision.kicker': '01 // Estado real y dirección',
       'vision.title': 'Realidad hoy vs. Visión a futuro',
       'vision.nowLabel': 'Hoy // Código activo',
-      'vision.nowTitle': 'SOVR Kernel v4.2 en A50 y próximos lanzamientos',
-      'vision.nowDesc': 'El buque insignia actual es el Samsung Galaxy A50 (v4.2 estable sobre base Mint Kernel + OpenELA 4.14.357, compilado con Clang 23.1.5 + ThinLTO). En paralelo avanzan la serie Galaxy S10 (v3.3 sobre Samsung OSRC + Clang 23.1.5) y la Galaxy Tab A8 (v1.1 sobre OSRC 4.14.199).',
+      'vision.nowTitle': 'Tres kernels SOVR públicos (A50, S10, Tab 3) y primeras pruebas de ROM',
+      'vision.nowDesc': 'Ya hay tres ramas de kernel publicadas en abierto: Galaxy A50 (v4.3 en OpenELA 4.14.357 + Clang 23.1.5), Galaxy S10 Series (v3.3) y Galaxy Tab 3 10.1 (v4.3 sobre Linux 3.4.113 x86). En paralelo siguen en desarrollo privado la Galaxy Tab A8 (v1.1) y los primeros experimentos de la ROM SOVR para Tab 3.',
       'vision.futureLabel': 'Horizonte // Hoja de ruta',
       'vision.futureTitle': 'Estabilidad multivariante, ROMs limpias y diseño técnico',
       'vision.futureDesc': 'El objetivo inmediato es validar los builds en AOSP y distintas versiones y variantes de One UI. A medio plazo, el proyecto apunta hacia ROMs saneadas y a consolidar un cuaderno realista de ingeniería de sistemas.',
@@ -90,26 +92,25 @@
       'dev.specSupport': 'Soporte',
       'dev.specStatus': 'Estado',
       'dev.btnWiki': 'Abrir Wiki →',
-      'dev.a50.badge': 'v4.2 Estable',
+      'dev.a50.badge': 'v4.3 Estable',
       'dev.a50.support': 'One UI & GSIs (A11–A16)',
-      'dev.a50.state': 'Base Mint · v4.2 publicado',
+      'dev.a50.state': 'Base Mint · v4.3 publicado',
       'dev.a50.btnRepo': 'Código & Docs ↗',
       'dev.a50.btnReleases': 'Releases ZIP ↗',
-      'dev.s10.badge': 'v3.3 · Muy pronto',
+      'dev.s10.badge': 'v3.3 Estable',
       'dev.s10.support': 'One UI & GSIs / AOSP',
-      'dev.s10.state': 'Base Samsung OSRC · Lanzamiento inminente',
+      'dev.s10.state': 'Base Samsung OSRC · v3.3 publicado',
       'dev.s10.btnSoon': 'Lanzamiento muy pronto',
       'dev.taba8.badge': 'En desarrollo',
       'dev.taba8.support': 'One UI / Stock (v1.1)',
       'dev.taba8.state': 'Base Samsung OSRC · ZSTD + Maple + KSU',
       'dev.taba8.btnSoon': 'En desarrollo activo',
-      'dev.tab3.badge': 'PoC Legacy',
-      'dev.tab3.support': 'Rescate de silicio x86',
-      'dev.tab3.state': 'Prueba de concepto privada',
-      'dev.tab3.btnSoon': 'PoC interna',
+      'dev.tab3.badge': 'v4.3 Estable',
+      'dev.tab3.support': 'TW 4.4.2 · CM11 · LOS 14.1',
+      'dev.tab3.state': 'OSRC 3.4.113 · v4.3 (+ ROM privada)',
       'testers.label': 'Colaboración abierta',
       'testers.title': 'Busco Beta Testers',
-      'testers.desc': 'Si tienes un Galaxy A50, S10/S10+ o Tab A8 y te apetece echar una mano probando builds en AOSP o distintas versiones de One UI, me vendría genial para asegurar estabilidad real en todas sus variantes.',
+      'testers.desc': 'Si tienes un Galaxy A50, S10/S10+, Tab 3 10.1 o Tab A8 y te apetece echar una mano probando builds en AOSP o distintas versiones de One UI, me vendría genial para asegurar estabilidad real en todas sus variantes.',
       'testers.btnGithub': 'Apuntarse en GitHub ↗',
       'testers.btnXda': 'Contactar por XDA ↗',
       'devices.wikiNote': 'Cada ficha de la Wiki recoge tanto el detalle de ingeniería del kernel SOVR auditado por commits como el visor 360° de modelos/colores y la tabla lateral de hardware.',
@@ -179,17 +180,19 @@
       'sovr.kicker': '02 // Flagship project',
       'sovr.title': 'SOVR Project',
       'sovr.sub': 'Mobile silicon sovereignty // Kernels & Clean Systems',
-      'sovr.badgeMain': 'A50 v4.2',
-      'sovr.desc': 'SOVR is a technical initiative aimed at extending the lifespan of mobile hardware and restoring control through optimized kernels and clean systems. Galaxy A50 currently runs stable v4.2 (Clang 23.1.5), Galaxy S10 is at v3.3 approaching release, and Galaxy Tab A8 is in active development (v1.1).',
-      'sovr.devA50Status': 'v4.2 Stable',
+      'sovr.badgeMain': 'A50 v4.3 · S10 v3.3 · Tab 3 v4.3',
+      'sovr.desc': 'SOVR is a technical initiative aimed at extending the lifespan of mobile hardware and restoring control through optimized kernels and clean systems. Three public kernels are now live: Galaxy A50 (v4.3), Galaxy S10 Series (v3.3), and Galaxy Tab 3 10.1 (v4.3 on Linux 3.4.113 x86, alongside early private work on the first SOVR ROM), while Galaxy Tab A8 remains in progress (v1.1).',
+      'sovr.devA50Status': 'v4.3 Stable',
       'sovr.devA50Meta': 'Exynos 9610 · Clang 23.1.5 · OpenELA 4.14.357',
-      'sovr.devS10Status': 'v3.3 · Very soon',
-      'sovr.devS10Meta': 'Exynos 9820 · Clang 23.1.5 · Releasing soon',
+      'sovr.devS10Status': 'v3.3 Stable',
+      'sovr.devS10Meta': 'Exynos 9820 · Clang 23.1.5 · OpenELA 4.14.357',
+      'sovr.devTab3Status': 'v4.3 Stable',
+      'sovr.devTab3Meta': 'Intel Atom Z2560 · Linux 3.4.113 · GCC 5.5.0',
       'sovr.devTabA8Status': 'In Development',
       'sovr.devTabA8Meta': 'Unisoc T618 · v1.1 (Clang 11.0.1)',
       'sovr.btnExplore': 'Learn more →',
       'sovr.btnRepo': 'SOVR A50 Repo ↗',
-      'sovr.testerHint': 'Got an A50, S10/S10+, or Tab A8? Looking for beta testers across AOSP and One UI variants.',
+      'sovr.testerHint': 'Got an A50, S10/S10+, Tab 3 10.1, or Tab A8? Looking for beta testers across AOSP and One UI variants.',
 
       // Devlog Home
       'devlog.kicker': '03 // Field notes',
@@ -220,8 +223,8 @@
       'vision.kicker': '01 // Ground truth & roadmap',
       'vision.title': 'Today vs. Long-term vision',
       'vision.nowLabel': 'Today // Active builds',
-      'vision.nowTitle': 'SOVR Kernel v4.2 on A50 and upcoming releases',
-      'vision.nowDesc': 'The current flagship branch is Samsung Galaxy A50 (v4.2 stable built on Mint Kernel + OpenELA 4.14.357, compiled with Clang 23.1.5 + ThinLTO). Alongside it are the Galaxy S10 series (v3.3 on Samsung OSRC + Clang 23.1.5) and Galaxy Tab A8 (v1.1 on OSRC 4.14.199).',
+      'vision.nowTitle': 'Three public SOVR kernels (A50, S10, Tab 3) and first ROM experiments',
+      'vision.nowDesc': 'Three kernel trees are now publicly released: Galaxy A50 (v4.3 on OpenELA 4.14.357 + Clang 23.1.5), Galaxy S10 Series (v3.3), and Galaxy Tab 3 10.1 (v4.3 on Linux 3.4.113 x86). Alongside them, Galaxy Tab A8 (v1.1) and the first experimental SOVR ROM for Tab 3 are under active private work.',
       'vision.futureLabel': 'Horizon // Roadmap',
       'vision.futureTitle': 'Cross-variant stability, clean ROMs & design',
       'vision.futureDesc': 'The immediate objective is validating builds across AOSP and multiple One UI versions and device variants. Longer term, the focus is on sanitized ROMs and maintaining a grounded systems engineering notebook.',
@@ -234,26 +237,25 @@
       'dev.specSupport': 'Support',
       'dev.specStatus': 'Status',
       'dev.btnWiki': 'Open Wiki →',
-      'dev.a50.badge': 'v4.2 Stable',
+      'dev.a50.badge': 'v4.3 Stable',
       'dev.a50.support': 'One UI & GSIs (A11–A16)',
-      'dev.a50.state': 'Mint base · v4.2 live',
+      'dev.a50.state': 'Mint base · v4.3 live',
       'dev.a50.btnRepo': 'Source & Docs ↗',
       'dev.a50.btnReleases': 'ZIP Releases ↗',
-      'dev.s10.badge': 'v3.3 · Very soon',
+      'dev.s10.badge': 'v3.3 Stable',
       'dev.s10.support': 'One UI & GSIs / AOSP',
-      'dev.s10.state': 'Samsung OSRC base · Releasing soon',
+      'dev.s10.state': 'Samsung OSRC base · v3.3 live',
       'dev.s10.btnSoon': 'Releasing very soon',
       'dev.taba8.badge': 'In Development',
       'dev.taba8.support': 'One UI / Stock (v1.1)',
       'dev.taba8.state': 'Samsung OSRC base · ZSTD + Maple + KSU',
       'dev.taba8.btnSoon': 'In active development',
-      'dev.tab3.badge': 'Legacy PoC',
-      'dev.tab3.support': 'x86 silicon revival',
-      'dev.tab3.state': 'Private proof of concept',
-      'dev.tab3.btnSoon': 'Internal PoC',
+      'dev.tab3.badge': 'v4.3 Stable',
+      'dev.tab3.support': 'TW 4.4.2 · CM11 · LOS 14.1',
+      'dev.tab3.state': 'OSRC 3.4.113 · v4.3 live (+ private ROM)',
       'testers.label': 'Open testing',
       'testers.title': 'Looking for Beta Testers',
-      'testers.desc': 'If you own a Galaxy A50, S10/S10+, or Tab A8 and want to help test builds on AOSP or different One UI versions, it would be a huge help to ensure real stability across every variant.',
+      'testers.desc': 'If you own a Galaxy A50, S10/S10+, Tab 3 10.1, or Tab A8 and want to help test builds on AOSP or different One UI versions, it would be a huge help to ensure real stability across every variant.',
       'testers.btnGithub': 'Join via GitHub ↗',
       'testers.btnXda': 'Reach out on XDA ↗',
       'devices.wikiNote': 'Each Wiki page pairs commit-audited SOVR kernel engineering documentation with an interactive 360° device/color viewer and audited hardware sidebar.',
@@ -304,33 +306,48 @@
 
   var selectedWikiDevice = 'a50';
   var wikiSearchQuery = '';
-  var selectedModelByDevice = { a50: 'a50', s10: 's10plus', 'tab-a8': 'tab-a8' };
+  var selectedModelByDevice = { a50: 'a50', s10: 's10plus', tab3: 'tab3', 'tab-a8': 'tab-a8' };
   var selectedColorByModel = {
     a50: 'black',
     s10e: 'black',
     s10: 'black',
     s10plus: 'black',
+    tab3: 'white',
     'tab-a8': 'dark-gray'
   };
-  var angleByDevice = { a50: 0, s10: 0, 'tab-a8': 0 };
+  var angleByDevice = { a50: 0, s10: 0, tab3: 0, 'tab-a8': 0 };
 
-  var RELEASE_CACHE_KEY = 'sovr-gh-releases-v1';
+  var RELEASE_CACHE_KEY = 'sovr-gh-releases-v2';
   var RELEASE_CACHE_TTL_MS = 10 * 60 * 1000;
   var SOVR_REPOS = [
     { id: 'a50', repo: 'SOVR-Kernel-A50' },
     { id: 's10', repo: 'SOVR-Kernel-S10-Series' },
+    { id: 'tab3', repo: 'SOVR-Kernel-santos10wifi' },
     { id: 'tab-a8', repo: 'SOVR-Kernel-Tab-A8' }
   ];
 
   var liveReleases = {
     a50: {
-      version: 'v4.2',
+      version: 'v4.3',
       isReleased: true,
       isPrerelease: false,
       repoUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-A50',
       releasesUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-A50/releases'
     },
-    s10: { version: 'v3.3', isReleased: false, isPrerelease: false, repoUrl: null, releasesUrl: null },
+    s10: {
+      version: 'v3.3',
+      isReleased: true,
+      isPrerelease: false,
+      repoUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series',
+      releasesUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-S10-Series/releases'
+    },
+    tab3: {
+      version: 'v4.3',
+      isReleased: true,
+      isPrerelease: false,
+      repoUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-santos10wifi',
+      releasesUrl: 'https://github.com/SOVR-Technologies/SOVR-Kernel-santos10wifi/releases'
+    },
     'tab-a8': { version: 'v1.1', isReleased: false, isPrerelease: false, repoUrl: null, releasesUrl: null }
   };
 
@@ -477,12 +494,13 @@
   function resolveDynamicTranslation(lang, key) {
     var a50 = liveReleases.a50;
     var s10 = liveReleases.s10;
+    var tab3 = liveReleases.tab3;
     var tabA8 = liveReleases['tab-a8'];
     var isEs = lang === 'es';
 
     switch (key) {
       case 'sovr.badgeMain':
-        return 'A50 ' + a50.version;
+        return 'A50 ' + a50.version + ' · S10 ' + s10.version + ' · Tab 3 ' + tab3.version;
       case 'sovr.devA50Status':
       case 'dev.a50.badge':
         return formatReleaseBadge(a50, lang);
@@ -497,6 +515,11 @@
       case 'dev.s10.state':
         if (s10.isReleased) return isEs ? ('Base Samsung OSRC · ' + s10.version + ' publicado') : ('Samsung OSRC base · ' + s10.version + ' live');
         return isEs ? 'Base Samsung OSRC · Lanzamiento inminente' : 'Samsung OSRC base · Releasing soon';
+      case 'sovr.devTab3Status':
+      case 'dev.tab3.badge':
+        return formatReleaseBadge(tab3, lang);
+      case 'dev.tab3.state':
+        return isEs ? ('OSRC 3.4.113 · ' + tab3.version + ' (+ ROM privada)') : ('OSRC 3.4.113 · ' + tab3.version + ' live (+ private ROM)');
       case 'sovr.devTabA8Status':
       case 'dev.taba8.badge':
         return tabA8.isReleased ? formatReleaseBadge(tabA8, lang) : (isEs ? 'En desarrollo' : 'In Development');
@@ -509,16 +532,16 @@
         return isEs ? 'Base Samsung OSRC · ZSTD + Maple + KSU' : 'Samsung OSRC base · ZSTD + Maple + KSU';
       case 'sovr.desc':
         if (isEs) {
-          return 'SOVR es una iniciativa orientada a extender la vida útil y devolver el control sobre hardware móvil mediante kernels optimizados y sistemas limpios. Actualmente el Galaxy A50 cuenta con la versión ' + (a50.isPrerelease ? (a50.version + ' Beta') : ('estable ' + a50.version)) + ' (Clang 23.1.5), el Galaxy S10 se encuentra en ' + (s10.isReleased ? s10.version : (s10.version + ' con lanzamiento inminente')) + ' y la Galaxy Tab A8 sigue en desarrollo activo (' + tabA8.version + ').';
+          return 'SOVR es una iniciativa orientada a extender la vida útil y devolver el control sobre hardware móvil mediante kernels optimizados y sistemas limpios. Ya hay tres kernels públicos publicados: Galaxy A50 (' + a50.version + '), Galaxy S10 (' + s10.version + ') y Galaxy Tab 3 10.1 (' + tab3.version + ' en Linux 3.4.113 x86, además de su primera ROM SOVR en desarrollo privado), mientras la Galaxy Tab A8 avanza en desarrollo (' + tabA8.version + ').';
         }
-        return 'SOVR is a technical initiative aimed at extending the lifespan of mobile hardware and restoring control through optimized kernels and clean systems. Galaxy A50 currently runs ' + (a50.isPrerelease ? (a50.version + ' Beta') : ('stable ' + a50.version)) + ' (Clang 23.1.5), Galaxy S10 is at ' + (s10.isReleased ? s10.version : (s10.version + ' approaching release')) + ', and Galaxy Tab A8 is in active development (' + tabA8.version + ').';
+        return 'SOVR is a technical initiative aimed at extending the lifespan of mobile hardware and restoring control through optimized kernels and clean systems. Three public kernels are now live: Galaxy A50 (' + a50.version + '), Galaxy S10 Series (' + s10.version + '), and Galaxy Tab 3 10.1 (' + tab3.version + ' on Linux 3.4.113 x86, alongside early private work on the first SOVR ROM), while Galaxy Tab A8 remains in progress (' + tabA8.version + ').';
       case 'vision.nowTitle':
-        return isEs ? ('SOVR Kernel ' + a50.version + ' en A50 y próximos lanzamientos') : ('SOVR Kernel ' + a50.version + ' on A50 and upcoming releases');
+        return isEs ? 'Tres kernels SOVR públicos (A50, S10, Tab 3) y primeras pruebas de ROM' : 'Three public SOVR kernels (A50, S10, Tab 3) and first ROM experiments';
       case 'vision.nowDesc':
         if (isEs) {
-          return 'El buque insignia actual es el Samsung Galaxy A50 (' + a50.version + (a50.isPrerelease ? ' Beta' : ' estable') + ' sobre base Mint Kernel + OpenELA 4.14.357, compilado con Clang 23.1.5 + ThinLTO). En paralelo avanzan la serie Galaxy S10 (' + s10.version + ' sobre Samsung OSRC + Clang 23.1.5) y la Galaxy Tab A8 (' + tabA8.version + ' sobre OSRC 4.14.199).';
+          return 'Ya hay tres ramas de kernel publicadas en abierto: Galaxy A50 (' + a50.version + ' en OpenELA 4.14.357 + Clang 23.1.5), Galaxy S10 Series (' + s10.version + ') y Galaxy Tab 3 10.1 (' + tab3.version + ' sobre Linux 3.4.113 x86). En paralelo siguen en desarrollo privado la Galaxy Tab A8 (' + tabA8.version + ') y los primeros experimentos de la ROM SOVR para Tab 3.';
         }
-        return 'The current flagship branch is Samsung Galaxy A50 (' + a50.version + (a50.isPrerelease ? ' Beta' : ' stable') + ' built on Mint Kernel + OpenELA 4.14.357, compiled with Clang 23.1.5 + ThinLTO). Alongside it are the Galaxy S10 series (' + s10.version + ' on Samsung OSRC + Clang 23.1.5) and Galaxy Tab A8 (' + tabA8.version + ' on OSRC 4.14.199).';
+        return 'Three kernel trees are now publicly released: Galaxy A50 (' + a50.version + ' on OpenELA 4.14.357 + Clang 23.1.5), Galaxy S10 Series (' + s10.version + '), and Galaxy Tab 3 10.1 (' + tab3.version + ' on Linux 3.4.113 x86). Alongside them, Galaxy Tab A8 (' + tabA8.version + ') and the first experimental SOVR ROM for Tab 3 are under active private work.';
       default:
         return null;
     }
@@ -637,11 +660,12 @@
     return '/assets/devices/' + modelKey + '/' + colorId + '/' + angleIdx + '.webp';
   }
 
-  function preloadAngles(modelKey, colorId) {
+  function preloadAngles(modelKey, colorId, count) {
+    var total = count || 6;
     var cacheKey = modelKey + '/' + colorId;
     if (preloadedSet[cacheKey]) return;
     preloadedSet[cacheKey] = true;
-    for (var i = 0; i < 6; i++) {
+    for (var i = 0; i < total; i++) {
       var img = new Image();
       img.src = getRenderSrc(modelKey, colorId, i);
     }
@@ -740,7 +764,8 @@
     var color = findModelColor(model);
     if (!color) return;
 
-    preloadAngles(model.key, color.id);
+    var angleCount = model.angles || 6;
+    preloadAngles(model.key, color.id, angleCount);
 
     var viewerRoot = document.createElement('div');
     viewerRoot.className = 'wiki-viewer-root';
@@ -769,18 +794,19 @@
 
     // 360 Turntable Stage (grab-and-drag only)
     var stage = document.createElement('div');
-    stage.className = 'wiki-turntable';
+    stage.className = 'wiki-turntable' + (model.landscape ? ' is-landscape' : '');
     stage.setAttribute('tabindex', '0');
     stage.setAttribute('role', 'slider');
     stage.setAttribute('aria-valuemin', '0');
-    stage.setAttribute('aria-valuemax', '5');
-    stage.setAttribute('aria-valuenow', String(angleByDevice[dev.id] || 0));
+    stage.setAttribute('aria-valuemax', String(angleCount - 1));
+    stage.setAttribute('aria-valuenow', String((angleByDevice[dev.id] || 0) % angleCount));
     stage.setAttribute('aria-label', t(lang, 'wiki.dragAria'));
     stage.title = t(lang, 'wiki.dragAria');
 
     var imgEl = document.createElement('img');
     imgEl.className = 'wiki-turntable-img';
-    var angleIdx = angleByDevice[dev.id] || 0;
+    var angleIdx = (angleByDevice[dev.id] || 0) % angleCount;
+    angleByDevice[dev.id] = angleIdx;
     imgEl.src = getRenderSrc(model.key, color.id, angleIdx);
     imgEl.alt = model.label + ' — ' + color.name;
     imgEl.draggable = false;
@@ -794,7 +820,7 @@
     viewerRoot.appendChild(stage);
 
     function setAngle(nextIdx) {
-      var wrapped = ((nextIdx % 6) + 6) % 6;
+      var wrapped = ((nextIdx % angleCount) + angleCount) % angleCount;
       if (angleByDevice[dev.id] === wrapped && imgEl.getAttribute('src') === getRenderSrc(model.key, color.id, wrapped)) {
         return;
       }
@@ -877,7 +903,7 @@
         if (selectedColorByModel[model.key] === c.id) return;
         selectedColorByModel[model.key] = c.id;
         color = c;
-        preloadAngles(model.key, c.id);
+        preloadAngles(model.key, c.id, angleCount);
         imgEl.src = getRenderSrc(model.key, c.id, angleByDevice[dev.id] || 0);
         imgEl.alt = model.label + ' — ' + c.name;
         swatchName.textContent = c.name;
@@ -1265,7 +1291,7 @@
     var actionContainers = document.querySelectorAll('[data-release-actions]');
     actionContainers.forEach(function (wrap) {
       var devId = wrap.getAttribute('data-release-actions');
-      if (devId === 'a50') return;
+      if (devId === 'a50' || devId === 's10' || devId === 'tab3') return;
       var rel = liveReleases[devId];
       if (!rel || !rel.isReleased || !isSafeSovrUrl(rel.repoUrl)) return;
       var disabledEl = wrap.querySelector('.btn-disabled');
